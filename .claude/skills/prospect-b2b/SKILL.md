@@ -32,7 +32,9 @@ Exemples : `/prospect-b2b traiteurs 20 "fêtes de fin d'année"`, `/prospect-b2b
    - 1 ou 2 phrases propres au prospect (un plat, un rayon, son métier) ;
    - 1 phrase de récit (3 saisons de cueillette 2022–2024, Colombie-Britannique et Yukon ; morille sauvage) ;
    - prix seulement dans le premier email et sans tableau (« à partir de 290 €/kg selon la quantité, port inclus »),
-     toujours avec « prix nets, TVA non applicable, art. 293 B du CGI » ;
+     « prix nets », sans la mention « art. 293 B du CGI » (décision du 2026-11-29 : réservée au site, devis, factures, CGV) ;
+   - règles de ton du 2026-11-29 : jamais « ma mère expédie », jamais « saison maigre », aucune citation de client ;
+     phrase à utiliser : « Les derniers retours de mes clients sont excellents. Si c'est la qualité que vous cherchez, vous ne serez pas déçu. » ;
    - aucun lien suivi : au plus `morillesducanada.com/professionnels`, en clair ;
    - échantillon : pot de 30 g vendu 20 € + port, déduit si le client commande ensuite 1 kg ou plus (depuis le
      2026-11-26, voir `docs/etat-courant.md`) ; ne jamais le présenter comme offert ;

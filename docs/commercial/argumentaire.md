@@ -48,7 +48,7 @@ Le but de l'appel est le rendez-vous, pas la vente. Ne pas donner la grille au t
 | 5 kg et plus | 310 € | 1,55 € à 2,48 € |
 | 10 kg et plus | 290 € | 1,45 € à 2,32 € |
 
-- Prix nets, TVA non applicable, art. 293 B du CGI. Port inclus en France. Expédition sous 5 jours ouvrés.
+- Prix nets (mention « TVA non applicable, art. 293 B du CGI » sur le site, les devis et factures, pas dans les emails). Port inclus en France. Expédition sous 5 jours ouvrés.
 - Minimum 1 kg, par pas de 0,5 kg ; sachets sous vide de 250 g. Le prix du palier atteint vaut pour toute la quantité.
 - Option pots en verre vides (12, 30 ou 45 g) : 1,50 € le pot, le client les remplit.
 - Stock actuel : environ 45 kg en France.

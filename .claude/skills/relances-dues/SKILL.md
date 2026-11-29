@@ -15,7 +15,9 @@ Contexte : `docs/commercial/strategie.md` (ordre des canaux, règles WhatsApp), 
    - statut `visite` et `date_visite` + 3 jours ≤ aujourd'hui → SMS de suivi « avez-vous pu les essayer ? ».
    Ignorer `stop`, `perdu`, `client` et les fiches dont la note signale une fermeture en cours.
 2. Rédiger chaque message au ton validé : relance email = vraie réponse dans le fil (« Re: » + message d'origine cité,
-   repris de `email_texte`), sans lien suivi, sans précommande, sans formule STOP. Envoi (après validation) : Resend depuis
+   repris de `email_texte`), sans lien suivi, sans précommande, sans formule STOP,
+   sans mention « art. 293 B du CGI », sans « ma mère expédie », sans « saison maigre », sans citation de client
+   (décision du 2026-11-29 ; phrase possible : « Les derniers retours de mes clients sont excellents. Si c'est la qualité que vous cherchez, vous ne serez pas déçu. »). Envoi (après validation) : Resend depuis
    `valerian@morillesducanada.com`, jamais le Gmail personnel ni un brouillon Gmail. WhatsApp : un message court, jamais
    le même jour qu'un email.
 3. Écrire la liste dans `docs/interne/relances/AAAA-MM-JJ.md` : pour chaque prospect, canal, destinataire, texte, et

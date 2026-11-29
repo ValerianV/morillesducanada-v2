@@ -43,7 +43,10 @@ envois de prospection et déploiements en production.
 - **Confidentialité fournisseurs.** Ne jamais nommer ni montrer les cueilleurs ou acheteurs
   partenaires au Canada. Le fondateur reste l'unique intermédiaire.
 - **Prix plancher de négociation** : dans `docs/business/offre.md`, **jamais** sur le site ni dans un email.
-- **Mention fiscale** partout où un prix apparaît : « Prix nets — TVA non applicable, art. 293 B du CGI ».
+- **Mention fiscale** « Prix nets — TVA non applicable, art. 293 B du CGI » sur le site, les devis, les factures et les CGV ;
+  pas dans les emails de prospection, de relance ni de réponse (décision du 2026-11-29).
+- **Ton des emails** (décision du 2026-11-29) : jamais « ma mère expédie », jamais « saison maigre », aucune citation
+  de client ; à la place : « Les derniers retours de mes clients sont excellents. Si c'est la qualité que vous cherchez, vous ne serez pas déçu. »
 - **Expédition : sous 5 jours ouvrés.** Jamais « 48 h » (seule la réponse aux devis est « sous 48 h ouvrées »).
 - **Professionnels uniquement** : pas de panier, pas de prix de détail, pas de médiateur ni de rétractation dans les CGV.
 - **Aucun email de prospection envoyé sans feu vert explicite du fondateur, vague par vague.**

@@ -4,6 +4,15 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 à une nouvelle entrée ; on ne réécrit pas l'historique. Aucune donnée confidentielle ici
 (coûts, plancher, fournisseurs) : elles vont dans `docs/interne/` (non versionné).
 
+## 2026-11-29 — Règles de ton des emails
+
+- Décision du fondateur, pour tous les emails (prospection, relances, réponses) : ne plus dire que sa mère expédie
+  les colis (pas professionnel) ; pas de mention « art. 293 B du CGI » dans les emails (elle reste obligatoire sur
+  le site, les devis, les factures et les CGV) ; ne pas dire que la saison 2026 a été maigre ; aucune citation de client.
+- À la place : « Les derniers retours de mes clients sont excellents. Si c'est la qualité que vous cherchez, vous ne serez pas déçu. »
+- Appliqué à `CLAUDE.md`, aux skills `prospect-b2b` et `relances-dues`, à `docs/commercial/` (modèles) et à `docs/etat-courant.md`.
+  `docs/commercial/vague1.md` est une archive : non modifiée.
+
 ## 2026-11-27 — Prospection uniquement depuis l'adresse pro
 
 - Tout email de prospection, relance ou réponse à un prospect part de `valerian@morillesducanada.com` via Resend
