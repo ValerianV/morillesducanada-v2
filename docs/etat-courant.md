@@ -37,6 +37,13 @@ Dernière mise à jour : 2026-11-28 (matin).
 - Ton : chaleureux et personnel, comme un message tapé par Valérian ; **vouvoiement**, sauf si le client tutoie en premier.
   Signature email en 4 lignes (voir `docs/decisions.md`, 2026-10-07).
 - Relances : écrites, dans le même fil, à J+5 puis J+12 (dates `relance_j5` et `relance_j12` du carnet).
+- **Règles de ton de tous les emails** (décision du 2026-11-29) :
+  1. Ne jamais dire que la mère de Valérian expédie les colis.
+  2. Pas de mention « art. 293 B du CGI » dans les emails de prospection, de relance et de réponse ; elle reste
+     obligatoire sur les factures, les devis, les CGV et le site.
+  3. Ne pas dire que la saison 2026 a été maigre.
+  4. Aucune citation de client.
+  5. À la place : « Les derniers retours de mes clients sont excellents. Si c'est la qualité que vous cherchez, vous ne serez pas déçu. »
 
 ## En cours
 

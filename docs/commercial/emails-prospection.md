@@ -16,11 +16,13 @@ depuis sa boîte mail, en deux minutes.
   `morillesducanada.com` ou `morillesducanada.com/professionnels`. Souvent, aucun lien.
 - Parler de la précommande 2027 à quelqu'un qui n'a jamais eu le produit en main.
 - Recopier la grille de prix complète dans une relance. Le prix vient quand le prospect le demande
-  (avec la mention « prix nets, TVA non applicable, art. 293 B du CGI » dès qu'un prix apparaît).
+  (« prix nets », sans la mention « art. 293 B du CGI », réservée au site, aux devis, factures et CGV — décision du 2026-11-29).
+- Dire que la mère de Valérian expédie les colis, que la saison 2026 a été maigre, ou citer un client (décision du 2026-11-29).
 - Un en-tête `List-Unsubscribe` : Gmail affiche alors un bouton « Se désabonner », signature d'un envoi de masse.
 - La même phrase d'ouverture pour tout le monde, ou des envois tous à la même minute.
 
 **À faire**
+- Pour parler de la qualité : « Les derniers retours de mes clients sont excellents. Si c'est la qualité que vous cherchez, vous ne serez pas déçu. »
 - Texte brut, sans mise en forme, 50 à 120 mots, une seule idée et une seule question.
 - Une relance est une vraie réponse dans le fil : objet « Re: » + le message d'origine cité dessous,
   comme le fait Gmail (« Le jeu. 1 oct. 2026 à 09:00, Valérian <…> a écrit : » puis les lignes en « > »).
@@ -52,7 +54,7 @@ Formulation de référence (une ou deux phrases, sans superlatif) :
 
 > J'ai cueilli moi-même des morilles de feu pendant trois saisons, en 2022, 2023 et 2024, sur des forêts brûlées de Colombie-Britannique et du Yukon. Aujourd'hui, je travaille avec un réseau de cueilleurs présents sur les feux canadiens, qui sèchent les morilles sur place.
 
-**Grille pro (prix nets, TVA non applicable, art. 293 B du CGI, port inclus, livraison en France uniquement)**
+**Grille pro (prix nets, port inclus, livraison en France uniquement ; pas de mention 293 B dans les emails)**
 
 | Quantité | Prix |
 |---|---|
@@ -63,7 +65,7 @@ Formulation de référence (une ou deux phrases, sans superlatif) :
 
 Formulation à reprendre telle quelle :
 
-> Tarifs nets, port inclus, livraison en France (TVA non applicable, art. 293 B du CGI) : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
+> Tarifs nets, port inclus, livraison en France : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
 
 **Précommande saison 2027 (une phrase, dans les relances)**
 
@@ -134,7 +136,7 @@ J'ai cueilli moi-même des morilles de feu pendant trois saisons, en 2022, 2023 
 
 Ce sont des morilles sauvages, sans rapport avec la morille de culture. Elles sont entières et équeutées, donc sans pied perdu à la réhydratation, en variétés mélangées (brune, blonde, grise). Le stock est en France et l'expédition se fait sous 5 jours ouvrés.
 
-Tarifs nets, port inclus, livraison en France (TVA non applicable, art. 293 B du CGI) : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
+Tarifs nets, port inclus, livraison en France : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
 
 Présentation complète : [LIEN PRO]
 
@@ -187,7 +189,7 @@ J'ai cueilli moi-même des morilles de feu pendant trois saisons, de 2022 à 202
 
 Ce sont des morilles sauvages, pas des morilles de culture. Elles sont entières et équeutées : tout le poids acheté se retrouve dans la préparation, sans pied à retirer. Les variétés sont mélangées (brune, blonde, grise). Le stock est en France et l'expédition se fait sous 5 jours ouvrés, ce qui convient à des plannings de production de novembre.
 
-Tarifs nets, port inclus, livraison en France (TVA non applicable, art. 293 B du CGI) : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
+Tarifs nets, port inclus, livraison en France : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
 
 Présentation complète : [LIEN PRO]
 
@@ -240,7 +242,7 @@ J'ai cueilli moi-même des morilles de feu pendant trois saisons, en 2022, 2023 
 
 Ce sont des morilles sauvages, rien à voir avec la morille de culture. Elles sont entières et équeutées, sans pied à parer après réhydratation, en variétés mélangées (brune, blonde, grise). Stock en France, expédition sous 5 jours ouvrés.
 
-Tarifs nets, port inclus, livraison en France (TVA non applicable, art. 293 B du CGI) : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
+Tarifs nets, port inclus, livraison en France : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
 
 Présentation complète : [LIEN PRO]
 
@@ -295,7 +297,7 @@ J'ai cueilli moi-même des morilles de feu pendant trois saisons, de 2022 à 202
 
 Ce sont des morilles sauvages, pas de culture, entières et équeutées, en variétés mélangées (brune, blonde, grise). Le stock est déjà en France et l'expédition se fait sous 5 jours ouvrés.
 
-Tarifs nets, port inclus, livraison en France (TVA non applicable, art. 293 B du CGI) : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
+Tarifs nets, port inclus, livraison en France : 350 €/kg pour 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg.
 
 Présentation complète : [LIEN PRO]
 
