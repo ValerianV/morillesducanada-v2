@@ -160,7 +160,7 @@ export const en = {
       title: "Wild Canadian morels,",
       titleHighlight: "by the kilo",
       facts: [`${STOCK} available`, "whole and stemless", "net prices"],
-      description: "Dried morels, mixed varieties, in stock in France. 250 g vacuum packs, shipped within 5 business days, shipping included. Sample: ${SAMPLE_OFFER}.",
+      description: `Dried morels, mixed varieties, in stock in France. 250 g vacuum packs, shipped within 5 business days, shipping included. Sample: ${SAMPLE_OFFER}.`,
       ctaQuote: "Request a quote",
       ctaSample: "Request a sample",
       contact: "Your contact: Valérian, founder",
@@ -236,7 +236,7 @@ export const en = {
       title: "For food professionals",
       items: [
         { title: "Chefs and restaurants", text: "Whole, stemless morels, ready to rehydrate: no stems to trim in the kitchen. The price per kilo drops from 3 kg." },
-        { title: "Delicatessens", text: "For delicatessens: morels in vacuum packs, by the kilo on the price list, to repack under your own brand. Optional empty 12, 30 or 45 g glass jars, unlabelled, at €1.50 per jar. A 30 g sample jar lets you judge the product, at ${SAMPLE_PRICE}, deducted once you order 1 kg." },
+        { title: "Delicatessens", text: `For delicatessens: morels in vacuum packs, by the kilo on the price list, to repack under your own brand. Optional empty 12, 30 or 45 g glass jars, unlabelled, at €1.50 per jar. A 30 g sample jar lets you judge the product, at ${SAMPLE_PRICE}, deducted once you order 1 kg.` },
         { title: "Caterers", text: `A net price known in advance to cost your events, 250 g vacuum packs, and up to ${MAX} available.` },
         { title: "Distributors", text: `Wild Canadian morels, whole and destemmed, in stock in France: by the kilo on the price list, up to ${MAX}.` },
       ],

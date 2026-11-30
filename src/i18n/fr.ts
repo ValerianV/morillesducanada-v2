@@ -160,7 +160,7 @@ export const fr = {
       title: "Morilles sauvages du Canada,",
       titleHighlight: "au kilo",
       facts: [`${STOCK} disponibles`, "entières et équeutées", "prix nets"],
-      description: "Morilles séchées, variétés mélangées, en stock en France. Sachets sous vide de 250 g, expédition sous 5 jours ouvrés, port inclus. Échantillon : ${SAMPLE_OFFER}.",
+      description: `Morilles séchées, variétés mélangées, en stock en France. Sachets sous vide de 250 g, expédition sous 5 jours ouvrés, port inclus. Échantillon : ${SAMPLE_OFFER}.`,
       ctaQuote: "Demander un devis",
       ctaSample: "Demander un échantillon",
       contact: "Votre interlocuteur : Valérian, fondateur",
@@ -236,7 +236,7 @@ export const fr = {
       title: "Pour les professionnels de bouche",
       items: [
         { title: "Chefs et restaurants", text: "Des morilles entières et équeutées, prêtes à réhydrater : pas de pied à retirer en cuisine. Le prix au kilo baisse dès 3 kg." },
-        { title: "Épiceries fines", text: "Pour les épiceries : morilles en sachets sous vide, au kilo selon la grille, à reconditionner sous votre marque. En option, des pots en verre vides de 12, 30 ou 45 g, sans étiquette, à 1,50 € le pot. Un pot de 30 g est proposé en échantillon pour juger le produit, à ${SAMPLE_PRICE}, déduits dès 1 kg commandé." },
+        { title: "Épiceries fines", text: `Pour les épiceries : morilles en sachets sous vide, au kilo selon la grille, à reconditionner sous votre marque. En option, des pots en verre vides de 12, 30 ou 45 g, sans étiquette, à 1,50 € le pot. Un pot de 30 g est proposé en échantillon pour juger le produit, à ${SAMPLE_PRICE}, déduits dès 1 kg commandé.` },
         { title: "Traiteurs", text: `Un prix net connu à l'avance pour chiffrer vos prestations, des sachets sous vide de 250 g, et un volume disponible jusqu'à ${MAX}.` },
         { title: "Distributeurs", text: `Des morilles sauvages du Canada, entières et équeutées, en stock en France : au kilo selon la grille, jusqu'à ${MAX}.` },
       ],
