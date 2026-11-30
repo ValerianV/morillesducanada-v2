@@ -157,7 +157,7 @@ const ProLeadsTab = ({ refreshToken }: { refreshToken: number }) => {
         <div className="md:col-span-2 border border-gold/20 rounded-sm p-5 bg-background/50">
           <p className="text-sm text-foreground/80 tracking-wider uppercase">kg demandés / {PRO_STOCK_KG} kg</p>
           <p className="font-serif text-3xl text-primary mt-1">
-            {new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(requestedKg)} / {PRO_STOCK_KG} kg
+            {new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(requestedKg)} / {PRO_STOCK_KG} kg
           </p>
           <div
             className="mt-3 h-2 rounded-full bg-secondary overflow-hidden"
