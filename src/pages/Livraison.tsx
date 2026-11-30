@@ -2,24 +2,35 @@ import { Link } from "react-router-dom";
 import LegalPage from "@/components/LegalPage";
 import { EDITEUR } from "@/lib/legal";
 import { PREORDER_2027 } from "@/lib/preorder";
-import { PRO_PACK_GRAMS, PRO_SHIPPING_BUSINESS_DAYS } from "@/lib/proPricing";
+import {
+  CH_SHIPPING_FROM_1KG_CENTS,
+  CH_SHIPPING_UNDER_1KG_CENTS,
+  PRO_PACK_GRAMS,
+  PRO_SHIPPING_BUSINESS_DAYS,
+  formatEurosLocale,
+} from "@/lib/proPricing";
 import { sampleOfferText } from "@/lib/sample";
 
-// Livraison des commandes professionnelles : France uniquement, port inclus.
+// Livraison des commandes professionnelles : France (port inclus) et Suisse (port facturé), depuis le 2026-11-30.
 const Livraison = () => (
   <LegalPage
     title="Livraison"
     titleHighlight="et réclamations"
     seoTitle="Livraison des morilles, port inclus | Morilles du Canada"
-    description={`Commandes professionnelles livrées en France, port inclus, en sachets sous vide de ${PRO_PACK_GRAMS} g, expédiées sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés en colis suivi.`}
+    description={`Commandes professionnelles livrées en France, port inclus, et en Suisse, en sachets sous vide de ${PRO_PACK_GRAMS} g, expédiées sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés en colis suivi.`}
     path="/livraison"
     breadcrumb="Livraison"
   >
     <section>
       <h2>Zone et frais</h2>
       <p>
-        Les commandes sont livrées <strong>en France uniquement</strong>, <strong>port inclus</strong> : le prix au kilo
-        de la grille est votre coût final, sans frais de livraison à ajouter.
+        <strong>France : port inclus.</strong> Le prix de la grille est votre coût final, sans frais de livraison à ajouter.
+      </p>
+      <p>
+        <strong>Suisse : mêmes prix qu'en France</strong>, avec un port de {formatEurosLocale(CH_SHIPPING_UNDER_1KG_CENTS)}{" "}
+        sous 1 kg et de {formatEurosLocale(CH_SHIPPING_FROM_1KG_CENTS)} dès 1 kg. Les éventuels droits
+        et taxes d'importation suisses (TVA comprise), ainsi que les frais du transporteur, sont réglés par le
+        destinataire à la livraison.
       </p>
     </section>
 

@@ -9,6 +9,9 @@ import {
   PRO_STOCK_KG,
   PRO_TAX_MENTION,
   PRO_TIERS,
+  PRO_KG_STEP,
+  shippingCents,
+  type ShippingCountry,
 } from "@/lib/proPricing";
 import { PREORDER_2027, PREORDER_TIERS, preorderPriceSummary } from "@/lib/preorder";
 import { POT_PRICE_CENTS, POT_SIZES_G } from "@/lib/potAllocation";
@@ -220,19 +223,23 @@ const cents = (value: number) => euros(value / 100);
 
 // Faits validés uniquement (docs/business/offre.md) : port inclus en France, expédition sous
 // PRO_SHIPPING_BUSINESS_DAYS jours ouvrés. Aucun délai de transport n'est promis, d'où l'absence de transitTime.
-const SHIPPING_DETAILS: JsonLd = {
-  "@type": "OfferShippingDetails",
-  shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" },
-  shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
-  deliveryTime: {
+const DELIVERY_TIME: JsonLd = {
     "@type": "ShippingDeliveryTime",
     handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: PRO_SHIPPING_BUSINESS_DAYS, unitCode: "DAY" },
     businessDays: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((d) => `https://schema.org/${d}`),
     },
-  },
 };
+const shippingTo = (country: ShippingCountry, rateCents: number): JsonLd => ({
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: cents(rateCents), currency: "EUR" },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: country },
+  deliveryTime: DELIVERY_TIME,
+});
+// France : port inclus. Suisse (depuis le 2026-11-30) : 15 € sous 1 kg, 20 € dès 1 kg.
+const SHIPPING_DETAILS: JsonLd = shippingTo("FR", 0);
+const shippingDetailsFor = (kg: number): JsonLd[] => [shippingTo("FR", 0), shippingTo("CH", shippingCents("CH", kg))];
 
 // Vente entre professionnels d'une denrée alimentaire : pas de retour ; un produit non conforme signalé
 // sous 48 h est remplacé ou remboursé (CGV, article 8 ; page /livraison).
@@ -249,7 +256,7 @@ const PRODUCT_IMAGES = [DEFAULT_OG_IMAGE.url, `${SITE_URL}/images/morilles-trio-
 export function proOfferSchema(): JsonLd {
   const offers = PRO_TIERS.map((tier, i) => {
     const next = PRO_TIERS[i + 1];
-    const maxKg = next ? next.minKg - 0.5 : PRO_MAX_KG;
+    const maxKg = next ? next.minKg - PRO_KG_STEP : PRO_MAX_KG;
     return {
       "@type": "Offer",
       name: `Palier ${tier.label.fr}`,
@@ -267,14 +274,17 @@ export function proOfferSchema(): JsonLd {
       },
       eligibleQuantity: { "@type": "QuantitativeValue", minValue: tier.minKg, maxValue: maxKg, unitCode: "KGM" },
       eligibleCustomerType: BUSINESS_CUSTOMER,
-      shippingDetails: SHIPPING_DETAILS,
+      shippingDetails: shippingDetailsFor(tier.minKg),
       hasMerchantReturnPolicy: RETURN_POLICY,
       availability: IN_STOCK,
       itemCondition: NEW_CONDITION,
       inventoryLevel: { "@type": "QuantitativeValue", value: PRO_STOCK_KG, unitCode: "KGM" },
       url: absoluteUrl("/professionnels"),
       seller: orgRef,
-      areaServed: { "@type": "Country", name: "France" },
+      areaServed: [
+        { "@type": "Country", name: "France" },
+        { "@type": "Country", name: "Suisse" },
+      ],
     };
   });
 
@@ -282,8 +292,8 @@ export function proOfferSchema(): JsonLd {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${absoluteUrl("/professionnels")}#offre-pro`,
-    name: "Morilles séchées au kilo — offre professionnelle",
-    description: `Morilles sauvages du Canada, séchées, entières et équeutées, variétés mélangées. ${PRO_STOCK_KG} kg en stock en France, sachets sous vide de ${PRO_PACK_GRAMS} g, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés, port inclus en France. En option, pots en verre vides de ${POT_SIZES_G.join(", ")} g, sans étiquette, à ${euros(POT_PRICE_CENTS / 100).replace(".", ",")} € le pot. Vente réservée aux professionnels. ${PRO_TAX_MENTION.fr}.`,
+    name: "Morilles séchées au sachet et au kilo — offre professionnelle",
+    description: `Morilles sauvages du Canada, séchées, entières et équeutées, variétés mélangées. ${PRO_STOCK_KG} kg en stock en France, sachets sous vide de ${PRO_PACK_GRAMS} g, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés, port inclus en France, livraison possible en Suisse. En option, pots en verre vides de ${POT_SIZES_G.join(", ")} g, sans étiquette, à ${euros(POT_PRICE_CENTS / 100).replace(".", ",")} € le pot. Vente réservée aux professionnels. ${PRO_TAX_MENTION.fr}.`,
     brand: { "@type": "Brand", name: SITE_NAME },
     category: "Champignons séchés",
     countryOfOrigin: { "@type": "Country", name: "Canada" },

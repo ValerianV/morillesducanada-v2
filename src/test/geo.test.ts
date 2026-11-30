@@ -53,7 +53,7 @@ describe("llms.txt et llms-full.txt", () => {
       for (const tier of PRO_TIERS) expect(text).toContain(formatTierPrice(tier));
       expect(text).toContain("TVA non applicable, art. 293 B du CGI");
       expect(text).toContain("professionnels uniquement");
-      expect(text).toContain("France uniquement");
+      expect(text).toContain("France et Suisse");
       expect(text).toContain("5 jours ouvrés");
       expect(text).toContain("sachets sous vide de 250 g");
       expect(text).toContain("Valérian Vilane");
@@ -243,15 +243,17 @@ describe("données structurées GEO", () => {
         valueAddedTaxIncluded: boolean;
         referenceQuantity: { value: number; unitCode: string };
       };
-      shippingDetails: { shippingRate: { value: number }; shippingDestination: { addressCountry: string } };
+      shippingDetails: { shippingRate: { value: number | string }; shippingDestination: { addressCountry: string } }[];
     }[];
     for (const offer of offers) {
       expect(offer.priceSpecification["@type"]).toBe("UnitPriceSpecification");
       expect(offer.priceSpecification.unitCode).toBe("KGM");
       expect(offer.priceSpecification.valueAddedTaxIncluded).toBe(false);
       expect(offer.priceSpecification.referenceQuantity).toEqual({ "@type": "QuantitativeValue", value: 1, unitCode: "KGM" });
-      expect(offer.shippingDetails.shippingRate.value).toBe(0);
-      expect(offer.shippingDetails.shippingDestination.addressCountry).toBe("FR");
+      // France : port inclus. Suisse (2026-11-30) : 15 € sous 1 kg, 20 € dès 1 kg.
+      expect(offer.shippingDetails.map((d) => d.shippingDestination.addressCountry)).toEqual(["FR", "CH"]);
+      expect(Number(offer.shippingDetails[0].shippingRate.value)).toBe(0);
+      expect([15, 20]).toContain(Number(offer.shippingDetails[1].shippingRate.value));
     }
   });
 

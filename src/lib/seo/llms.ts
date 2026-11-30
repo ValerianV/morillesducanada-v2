@@ -4,7 +4,6 @@
 // Format : llmstxt.org (titre H1, résumé en citation, faits, puis sections H2 de liens).
 import {
   PRO_MAX_KG,
-  PRO_MIN_KG,
   PRO_PACK_GRAMS,
   PRO_QUOTE_REPLY_HOURS,
   PRO_SAMPLE_GRAMS,
@@ -15,6 +14,8 @@ import {
   PRO_TIERS,
   formatEurosLocale,
   formatTierPrice,
+  PRO_QTY_RANGE,
+  PRO_DELIVERY_SUMMARY,
 } from "@/lib/proPricing";
 import { PREORDER_2027, preorderPriceSummary } from "@/lib/preorder";
 import { POT_PRICE_CENTS, POT_SIZES_G } from "@/lib/potAllocation";
@@ -60,9 +61,9 @@ const facts = (): string[] => [
   `- **Origine** : Canada (Colombie-Britannique et Yukon), forêts brûlées l'année précédente ; cueillette à la main au printemps ; séchage sur place par un réseau de cueilleurs.`,
   `- **Stock** : ${PRO_STOCK_KG} kg disponibles pour la saison (${PRO_STOCK_DATE}).`,
   `- **Clients** : professionnels uniquement (restaurants, épiceries fines, traiteurs, distributeurs) ; SIRET demandé à la commande ; aucune vente aux particuliers.`,
-  `- **Prix au kilo** (${PRO_TAX_MENTION.fr}) : ${grid}. Le prix du palier atteint s'applique à toute la quantité. De ${PRO_MIN_KG} à ${PRO_MAX_KG} kg, par pas de 500 g.`,
+  `- **Prix au kilo** (${PRO_TAX_MENTION.fr}) : ${grid}. Le prix du palier atteint s'applique à toute la quantité. Quantités ${PRO_QTY_RANGE.fr}.`,
   `- **Conditionnement** : sachets sous vide de ${PRO_PACK_GRAMS} g (par exemple, 3 kg = 12 sachets). Option pots : pots en verre vides de ${POT_SIZES_G.join(", ")} g, sans étiquette, ${eur(POT_PRICE_CENTS)} net le pot, livrés à part (l'épicerie les remplit et les étiquette).`,
-  `- **Livraison** : France uniquement, port inclus, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés, colis suivi.`,
+  `- **Livraison** : France et Suisse ; ${PRO_DELIVERY_SUMMARY.fr} (droits et taxes d'importation suisses à la charge du destinataire) ; expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés, colis suivi.`,
   `- **Commande** : en ligne (carte, page Stripe sécurisée) ou sur devis (réponse sous ${PRO_QUOTE_REPLY_HOURS} h ouvrées, virement sur facture possible) : ${url("/professionnels")}`,
   `- **Échantillon** : un pot en verre de ${PRO_SAMPLE_GRAMS} g à ${eur(PRO_SAMPLE_PRICE_CENTS)} plus ${eur(PRO_SAMPLE_SHIPPING_CENTS)} de port, commandé en ligne (expédié sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés) ; son prix est déduit de la première commande d'au moins 1 kg (code à usage unique envoyé par email). Remise en main propre possible quand Valérian passe dans la zone (${eur(PRO_SAMPLE_PRICE_CENTS)}, sans port). Zones : ${tastingTourLines("fr").join(" ; ")}.`,
   `- **Précommande saison ${PREORDER_2027.season}** : professionnels uniquement, même grille que la vente au kilo (${preorderPriceSummary("fr")}), acompte de 50 %, de ${PREORDER_2027.minKg} à ${PREORDER_2027.maxKg} kg ; livraison garantie en ${PREORDER_2027.delivery.fr}, en France, port inclus ; acompte intégralement remboursé s'il est impossible de fournir : ${url("/precommande-2027")}`,
@@ -74,7 +75,7 @@ export function buildLlmsTxt(): string {
   return [
     `# ${SITE_NAME}`,
     "",
-    `> Morilles de feu sauvages du Canada, séchées, entières et équeutées, en stock en France. Vente au kilo réservée aux professionnels (restaurants, épiceries fines, traiteurs, distributeurs) : ${grid}, prix nets, port inclus en France.`,
+    `> Morilles de feu sauvages du Canada, séchées, entières et équeutées, en stock en France. Vente au sachet de 250 g et au kilo, réservée aux professionnels (restaurants, épiceries fines, traiteurs, distributeurs) : ${grid}, prix nets, ${PRO_DELIVERY_SUMMARY.fr}.`,
     "",
     `Dernière mise à jour des informations : ${OFFER_LAST_REVIEWED}. Version détaillée, avec les questions et réponses des guides : ${SITE_URL}/llms-full.txt`,
     "",
@@ -85,7 +86,7 @@ export function buildLlmsTxt(): string {
     `- [Tarifs, devis et commande en ligne](${url("/professionnels")}): grille au kilo, configurateur de commande, pots en option, demande de devis, dégustation en main propre, FAQ des professionnels`,
     `- [Précommande saison ${PREORDER_2027.season}](${url("/precommande-2027")}): grille au kilo (${preorderPriceSummary("fr")}), acompte de 50 %, livraison en ${PREORDER_2027.delivery.fr}`,
     `- [Conditions générales de vente](${url("/cgv")}): conditions professionnelles`,
-    `- [Livraison](${url("/livraison")}): France uniquement, port inclus`,
+    `- [Livraison](${url("/livraison")}): France (port inclus) et Suisse (port facturé)`,
     "",
     "## Guides pour les professionnels",
     "",

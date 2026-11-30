@@ -14,6 +14,7 @@ import {
   formatKg,
   formatTierPrice,
   isValidProQuantity,
+  type ShippingCountry,
 } from "@/lib/proPricing";
 import {
   POT_DEFAULT_AUTO_SIZE,
@@ -50,6 +51,7 @@ const ProOrderConfigurator = () => {
   const kgLabel = (kg: number) => formatKg(kg, locale);
 
   const [kg, setKg] = useState(2);
+  const [country, setCountry] = useState<ShippingCountry>("FR");
   const [kgDraft, setKgDraft] = useState<string | null>(null);
   const [withPots, setWithPots] = useState(false);
   const [counts, setCounts] = useState<Record<PotSize, string>>({ 12: "0", 30: "0", 45: "0" });
@@ -76,7 +78,7 @@ const ProOrderConfigurator = () => {
     return out;
   }, [counts, autoSize]);
 
-  const order = quoteProOrder({ kg, pots: withPots ? { fixed, autoSize } : null, maxKg });
+  const order = quoteProOrder({ kg, pots: withPots ? { fixed, autoSize } : null, country, maxKg });
   const orderError = order.ok === false ? order.error : null;
   const cheaper = cheaperQuoteAtNextTier(kg);
 
@@ -93,7 +95,7 @@ const ProOrderConfigurator = () => {
       const supabase = await loadSupabase();
       // Le client n'envoie que la quantité et les pots demandés : le serveur recalcule tout.
       const { data, error } = await supabase.functions.invoke("create-pro-checkout", {
-        body: { kg, pots: withPots ? { fixed, autoSize } : null, locale },
+        body: { kg, pots: withPots ? { fixed, autoSize } : null, country, locale },
       });
       if (error) {
         // Stock insuffisant (409) : le serveur renvoie le message à afficher.
@@ -185,6 +187,37 @@ const ProOrderConfigurator = () => {
             </p>
           )}
         </div>
+
+        {/* Pays de livraison */}
+        <fieldset className="p-5 border border-gold/20 rounded-sm bg-card/40">
+          <legend className="sr-only">{t("pro.order.country")}</legend>
+          <p aria-hidden="true" className="font-serif text-xl text-foreground">{t("pro.order.country")}</p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {(["FR", "CH"] as const).map((code) => (
+              <label
+                key={code}
+                className={`flex flex-col p-3 rounded-sm border cursor-pointer transition-colors ${
+                  country === code ? "border-primary/70 bg-primary/5" : "border-gold/20 hover:border-primary/40"
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="order-country"
+                    value={code}
+                    checked={country === code}
+                    onChange={() => setCountry(code)}
+                    className="w-4 h-4 accent-[hsl(var(--primary))]"
+                  />
+                  <span className="text-base text-foreground">{t(code === "FR" ? "pro.order.countryFR" : "pro.order.countryCH")}</span>
+                </span>
+                <span className="mt-1 pl-6 text-sm text-foreground/75">
+                  {t(code === "FR" ? "pro.order.countryFRHint" : "pro.order.countryCHHint")}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         {/* Option pots */}
         <div className="border border-gold/20 rounded-sm bg-card/40 overflow-hidden">
@@ -339,6 +372,12 @@ const ProOrderConfigurator = () => {
                   <dd className="tabular-nums text-foreground whitespace-nowrap">{eur(order.potsCents)}</dd>
                 </div>
               )}
+              <div className="flex justify-between gap-4">
+                <dt className="text-foreground/85">{order.shippingCents > 0 ? t("pro.order.shipping") : t("pro.order.shippingIncluded")}</dt>
+                <dd className="tabular-nums text-foreground whitespace-nowrap">
+                  {order.shippingCents > 0 ? eur(order.shippingCents) : t("pro.order.shippingIncludedValue")}
+                </dd>
+              </div>
               <div className="flex justify-between items-baseline gap-4 pt-2">
                 <dt className="font-medium text-foreground">{t("pro.order.total")}</dt>
                 <dd className="font-serif text-3xl text-primary tabular-nums whitespace-nowrap">{eur(order.totalCents)}</dd>
@@ -353,7 +392,7 @@ const ProOrderConfigurator = () => {
 
         <div className="mt-5 space-y-1 text-sm text-foreground/85 leading-relaxed">
           <p>{PRO_TAX_MENTION[locale]}.</p>
-          <p>{t("pro.order.delivery")}</p>
+          <p>{t(country === "CH" ? "pro.order.deliveryCH" : "pro.order.delivery")}</p>
           {order.ok && order.pots && <p>{t("pro.order.potsDelivery")}</p>}
         </div>
 
@@ -367,6 +406,7 @@ const ProOrderConfigurator = () => {
           {loading ? t("pro.order.paying") : t("pro.order.pay")}
         </button>
         <p className="mt-2 text-xs text-foreground/70 text-center">{t("pro.order.secure")}</p>
+        <p className="mt-3 text-sm text-foreground/85 text-center">{t("pro.order.transfer")}</p>
         {soldOut && (
           <p role="status" className="mt-3 text-sm text-foreground bg-card/60 border border-gold/25 rounded-sm px-3 py-2">
             {t("pro.order.soldOut")}{" "}

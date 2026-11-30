@@ -26,5 +26,13 @@ export {
   formatEurosLocale,
   formatKg,
   formatTierPrice,
+  SHIPPING_COUNTRIES,
+  CH_SHIPPING_UNDER_1KG_CENTS,
+  CH_SHIPPING_FROM_1KG_CENTS,
+  isShippingCountry,
+  shippingCents,
+  packTotalLabel,
+  PRO_QTY_RANGE,
+  PRO_DELIVERY_SUMMARY,
 } from "../../supabase/functions/_shared/proPricing";
-export type { ProTier, ProTierId, ProQuote, StockLevel, StockStatus } from "../../supabase/functions/_shared/proPricing";
+export type { ProTier, ProTierId, ProQuote, StockLevel, StockStatus, ShippingCountry } from "../../supabase/functions/_shared/proPricing";

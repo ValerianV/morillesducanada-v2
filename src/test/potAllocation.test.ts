@@ -217,7 +217,7 @@ describe("quoteProOrder", () => {
   });
 
   it("propage les erreurs : quantité invalide, pots trop nombreux, stock", () => {
-    expect(errorCode(quoteProOrder({ kg: 0.5 }))).toBe("invalid_quantity");
+    expect(errorCode(quoteProOrder({ kg: 0.3 }))).toBe("invalid_quantity");
     expect(errorCode(quoteProOrder({ kg: 46 }))).toBe("invalid_quantity");
     expect(errorCode(quoteProOrder({ kg: 1.2 }))).toBe("invalid_quantity");
     expect(errorCode(quoteProOrder({ kg: 1, pots: { fixed: { 30: 34 }, autoSize: 45 } }))).toBe("exceeds_total");
@@ -228,16 +228,19 @@ describe("quoteProOrder", () => {
 });
 
 describe("parseProOrderRequest (create-pro-checkout)", () => {
-  it("n'accepte que kg, fixed, autoSize et la langue", () => {
+  it("n'accepte que kg, fixed, autoSize, le pays de livraison et la langue", () => {
     expect(parseProOrderRequest({ kg: 2, pots: { fixed: { 45: 20 }, autoSize: 30 }, locale: "en", price: 1 })).toEqual({
       kg: 2,
       pots: { fixed: { 45: 20 }, autoSize: 30 },
+      country: "FR",
       locale: "en",
     });
-    expect(parseProOrderRequest({ kg: 1 })).toEqual({ kg: 1, pots: null, locale: "fr" });
+    expect(parseProOrderRequest({ kg: 1 })).toEqual({ kg: 1, pots: null, country: "FR", locale: "fr" });
+    expect(parseProOrderRequest({ kg: 0.25, country: "CH" })).toEqual({ kg: 0.25, pots: null, country: "CH", locale: "fr" });
     expect(parseProOrderRequest({ kg: 1.5, pots: { fixed: {}, autoSize: null } })).toEqual({
       kg: 1.5,
       pots: { fixed: {}, autoSize: null },
+      country: "FR",
       locale: "fr",
     });
     // Clés JSON en texte : « "45": 20 ».
@@ -252,8 +255,9 @@ describe("parseProOrderRequest (create-pro-checkout)", () => {
     ["2"],
     [{}],
     [{ kg: "2" }],
-    [{ kg: 0.5 }],
+    [{ kg: 0.3 }],
     [{ kg: 45.5 }],
+    [{ kg: 2, country: "BE" }],
     [{ kg: 2, pots: "tous" }],
     [{ kg: 2, pots: [] }],
     [{ kg: 2, pots: { fixed: { 45: -1 }, autoSize: 30 } }],
@@ -318,5 +322,20 @@ describe("textes du site", () => {
     for (const text of [JSON.stringify(fr), JSON.stringify(en)]) {
       expect(plain(text)).not.toMatch(/(^|[^,\d])1 € le pot|€1 per jar/);
     }
+  });
+});
+
+describe("quoteProOrder : livraison en Suisse (décision du 2026-11-30)", () => {
+  it("ajoute 15 € de port sous 1 kg et 20 € dès 1 kg ; rien en France", () => {
+    const fr = quoteProOrder({ kg: 0.5 });
+    const ch = quoteProOrder({ kg: 0.5, country: "CH" });
+    const chKilo = quoteProOrder({ kg: 1, country: "CH" });
+    if (!fr.ok || !ch.ok || !chKilo.ok) throw new Error("devis attendu");
+    expect(fr.shippingCents).toBe(0);
+    expect(fr.totalCents).toBe(20500);
+    expect(ch.shippingCents).toBe(1500);
+    expect(ch.totalCents).toBe(22000);
+    expect(chKilo.shippingCents).toBe(2000);
+    expect(chKilo.totalCents).toBe(37000);
   });
 });

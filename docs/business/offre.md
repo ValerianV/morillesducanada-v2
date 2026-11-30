@@ -1,6 +1,6 @@
 # Offre commerciale — source de vérité
 
-Dernière mise à jour : 2026-09-29. Toute modification doit être validée par le fondateur
+Dernière mise à jour : 2026-11-30 (vente au sachet de 250 g, livraison en Suisse). Toute modification doit être validée par le fondateur
 et reportée dans `docs/decisions.md`, le code (`supabase/functions/_shared/proPricing.ts`,
 `_shared/catalog.ts`), Stripe et les emails (`docs/commercial/`). Lancer ensuite `/verifier-coherence`.
 
@@ -29,18 +29,25 @@ Entrepreneur individuel (EI), micro-entreprise en franchise de TVA. Mention obli
 devis, factures : **« Prix nets — TVA non applicable, art. 293 B du CGI »**.
 Factures : SIRET du vendeur, numéro, date, client (raison sociale et SIRET), détail des produits.
 
-## Grille au kilo
+## Grille (au sachet de 250 g et au kilo)
 
 | Quantité | Prix net | Lien de paiement Stripe (port inclus, France) |
 |---|---|---|
+| 250 g (1 sachet) | 450 €/kg, soit 112,50 € | à créer après validation |
+| 500 g (2 sachets) | 410 €/kg, soit 205 € | à créer après validation |
+| 750 g (3 sachets) | 380 €/kg, soit 285 € | à créer après validation |
 | 1 kg | 350 €/kg | https://buy.stripe.com/3cI4gz2tn2tRegv3hmbQY02 |
 | 3 kg et + | 330 €/kg | 3 kg : https://buy.stripe.com/5kQ00j2tn6K73BR19ebQY03 |
 | 5 kg et + | 310 €/kg | 5 kg : https://buy.stripe.com/28E5kDgkd8Sf0pFf04bQY04 |
 | 10 kg et + | 290 €/kg | 10 kg : https://buy.stripe.com/14A28rd814BZgoDaJObQY05 |
 
-- Minimum **1 kg**, par pas de **0,5 kg**, maximum **le stock restant** (23 kg au 2026-11-26, plafond technique 45 kg).
+- Minimum **250 g (un sachet)**, par pas de **250 g** (décision du 2026-11-30), maximum **le stock restant** (23 kg au 2026-11-26, plafond technique 45 kg).
 - Le prix du palier atteint s'applique à toute la quantité.
-- **Port inclus, livraison en France uniquement.** Expédition **sous 5 jours ouvrés**. Jamais « 48 h ».
+- **France : port inclus**, quelle que soit la quantité. Expédition **sous 5 jours ouvrés**. Jamais « 48 h ».
+- **Suisse (décision du 2026-11-30)** : dès 250 g, **mêmes prix qu'en France**, port facturé en plus : **15 € sous 1 kg, 20 € dès 1 kg**.
+  Commande en ligne (choix « Suisse » dans le configurateur, numéro IDE `CHE-…` au lieu du SIRET) ou virement sur facture.
+  Les droits et taxes d'importation suisses (TVA suisse comprise) et les frais du transporteur sont à la charge du client.
+  Code : `CH_SHIPPING_*` et `shippingCents()` dans `_shared/proPricing.ts`. Pas d'autre pays hors de France.
 - Chaque lien de paiement doit demander la société et le SIRET (champs personnalisés Stripe
   `company` et `siret`) : réglage à faire côté Stripe par le directeur.
 - **Prix plancher de négociation : voir `docs/interne/confidentiel.md` (non versionné). Jamais sur le site ni dans un email.**
@@ -52,7 +59,7 @@ Surtout pour les épiceries, qui remplissent et étiquettent elles-mêmes.
 - Pots en verre **vides, sans étiquette**, refermables, en **12, 30 et 45 g**.
 - **1,50 € net par pot, quelle que soit la taille** (TVA non applicable, art. 293 B). Morilles au prix de la grille.
 - Les morilles partent en sachets sous vide de 250 g ; les pots partent **vides, à part**.
-- Le client choisit sa quantité (de 1 kg au stock restant, pas de 0,5 kg), puis le nombre de pots par format ;
+- Le client choisit sa quantité (de 250 g au stock restant, pas de 250 g), puis le nombre de pots par format ;
   un format « compléter » se remplit automatiquement : floor((grammes − pots saisis) / taille).
   Le reste de moins d'un pot est livré **en vrac**, dans les sachets. Exemple : 2 kg = 20 pots de 45 g
   + 36 pots de 30 g = 56 pots, 1 980 g en pots, 20 g en vrac, **700 € + 84 € = 784 €**.
@@ -66,7 +73,7 @@ Surtout pour les épiceries, qui remplissent et étiquettent elles-mêmes.
 ## Commander
 
 1. **Commande en ligne** sur `/professionnels#commander` : quantité au choix, pots en option, paiement par carte
-   (session Stripe calculée par le serveur pour la commande ; société et SIRET obligatoires, France uniquement).
+   (session Stripe calculée par le serveur pour la commande ; société et SIRET obligatoires en France, numéro IDE en Suisse ; port suisse ajouté en ligne distincte).
 2. **Devis en ligne** sur `/professionnels` (SIRET obligatoire, clé de Luhn vérifiée) : réponse **sous 48 h ouvrées**.
 3. **Liens de paiement** Stripe ci-dessus (1, 3, 5 ou 10 kg) : retirés du site, utilisables en envoi direct.
 4. **Virement sur facture** : par Stripe (IBAN dédié par client) ou sur les coordonnées bancaires indiquées

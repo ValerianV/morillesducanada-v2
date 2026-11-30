@@ -14,8 +14,9 @@ export const PRO_SAMPLE_TOTAL_CENTS = PRO_SAMPLE_PRICE_CENTS + PRO_SAMPLE_SHIPPI
 export const PRO_SAMPLE_PAYMENT_LINK = "https://buy.stripe.com/14A4gzc3X7Oba0f3hmbQY06";
 // Le prix de l'échantillon est déduit d'une commande d'au moins 1 kg.
 export const PRO_SAMPLE_CREDIT_MIN_KG = 1;
-// Montant minimum de commande pour le code (Stripe) : le prix de 1 kg au premier palier.
-export const PRO_SAMPLE_CREDIT_MIN_CENTS = PRO_TIERS[0].priceCents * PRO_SAMPLE_CREDIT_MIN_KG;
+// Montant minimum de commande pour le code (Stripe) : le prix de 1 kg au palier 1 kg (350 €).
+export const PRO_SAMPLE_CREDIT_MIN_CENTS =
+  (PRO_TIERS.find((t) => t.id === "1kg") ?? PRO_TIERS[0]).priceCents * PRO_SAMPLE_CREDIT_MIN_KG;
 // Durée de validité du code de déduction.
 export const PRO_SAMPLE_CREDIT_DAYS = 365;
 

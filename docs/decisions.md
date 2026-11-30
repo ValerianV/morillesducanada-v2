@@ -4,6 +4,18 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 à une nouvelle entrée ; on ne réécrit pas l'historique. Aucune donnée confidentielle ici
 (coûts, plancher, fournisseurs) : elles vont dans `docs/interne/` (non versionné).
 
+## 2026-11-30 — Vente au sachet de 250 g et livraison en Suisse
+
+- Décision du fondateur : vente dès un sachet sous vide de 250 g (les sachets font 250 g). Nouveaux paliers :
+  250 g à 450 €/kg (112,50 €), 500 g à 410 €/kg (205 €), 750 g à 380 €/kg (285 €). Inchangé dès 1 kg :
+  350, 330 (3 kg), 310 (5 kg), 290 €/kg (10 kg). Pas de commande par 250 g au-delà : 1,25 kg, 2,75 kg, etc. sont possibles.
+- Livraison en Suisse dès 250 g, aux mêmes prix qu'en France, avec un port de 15 € sous 1 kg et de 20 € dès 1 kg.
+  Raison : demande d'un client suisse (30/11). Droits, TVA suisse et frais du transporteur à la charge du client.
+- Interprétation retenue (à confirmer) : en France, le port reste inclus aussi sous 1 kg.
+- Inchangés : précommande 2027 (1 à 15 kg, grille au kilo), déduction de l'échantillon dès 1 kg (350 € minimum).
+- Mise en œuvre : `_shared/proPricing.ts`, `_shared/potAllocation.ts`, `create-pro-checkout`, `stripe-webhook`,
+  migration `20261130090000_vente_au_sachet.sql` (colonnes kg à 2 décimales, minimum 0,25 kg).
+
 ## 2026-11-29 — Règles de ton des emails
 
 - Décision du fondateur, pour tous les emails (prospection, relances, réponses) : ne plus dire que sa mère expédie

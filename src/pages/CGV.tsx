@@ -16,6 +16,8 @@ import {
   formatEurosLocale,
   formatKg,
   formatTierPrice,
+  CH_SHIPPING_FROM_1KG_CENTS,
+  CH_SHIPPING_UNDER_1KG_CENTS,
 } from "@/lib/proPricing";
 import { PRO_SAMPLE_CREDIT_DAYS, PRO_SAMPLE_CREDIT_MIN_KG, PRO_SAMPLE_PRICE_CENTS, PRO_SAMPLE_SHIPPING_CENTS } from "@/lib/sample";
 
@@ -31,7 +33,7 @@ const CGV = () => (
     description="CGV de Morilles du Canada, vente réservée aux professionnels : devis ou paiement en ligne, prix nets, paiement à la commande, livraison en France."
     path="/cgv"
     breadcrumb="CGV"
-    intro={<p>Version du 29 septembre 2026. Les ventes de Morilles du Canada sont réservées aux professionnels.</p>}
+    intro={<p>Version du 30 novembre 2026. Les ventes de Morilles du Canada sont réservées aux professionnels.</p>}
   >
     <section>
       <h2>Article 1 — Vendeur et champ d'application</h2>
@@ -77,8 +79,9 @@ const CGV = () => (
         </li>
       </ul>
       <p>
-        Les quantités vont de {formatKg(PRO_MIN_KG)} à {formatKg(PRO_MAX_KG)}, par tranche de {PRO_KG_STEP * 1000} g. Le
-        client indique la raison sociale et le numéro SIRET de son établissement ; Morilles du Canada peut refuser une commande
+        Les quantités vont de {formatKg(PRO_MIN_KG)} à {formatKg(PRO_MAX_KG)}, par sachet de {PRO_KG_STEP * 1000} g. Le
+        client indique la raison sociale et le numéro SIRET de son établissement (pour un client établi en Suisse, son
+        numéro IDE) ; Morilles du Canada peut refuser une commande
         qui ne comporte pas ces informations.
       </p>
     </section>
@@ -95,7 +98,9 @@ const CGV = () => (
       </ul>
       <p>
         Le prix du palier atteint s'applique à toute la quantité commandée. <strong>{PRO_TAX_MENTION.fr}.</strong> Les prix
-        comprennent la livraison en France. Le prix applicable est celui du devis accepté ou de la commande payée en ligne.
+        comprennent la livraison en France. Pour une livraison en Suisse, les prix sont identiques et des frais de port
+        sont facturés en sus : {formatEurosLocale(CH_SHIPPING_UNDER_1KG_CENTS)} pour une commande de moins de 1 kg,{" "}
+        {formatEurosLocale(CH_SHIPPING_FROM_1KG_CENTS)} à partir de 1 kg. Le prix applicable est celui du devis accepté ou de la commande payée en ligne.
       </p>
       <p>
         Option pots : pots en verre vides de {POT_SIZES_G.join(", ")} g, sans étiquette, à {formatEurosLocale(POT_PRICE_CENTS)} net
@@ -125,7 +130,9 @@ const CGV = () => (
     <section>
       <h2>Article 7 — Livraison et transfert des risques</h2>
       <p>
-        Les produits sont livrés en France uniquement, port inclus, en colis suivi. Ils sont expédiés sous{" "}
+        Les produits sont livrés en France, port inclus, et en Suisse, port facturé selon l'article 4, en colis
+        suivi. Pour la Suisse, les droits et taxes d'importation suisses (TVA comprise) et les frais de transporteur
+        qui s'y rattachent sont à la charge du client. Ils sont expédiés sous{" "}
         {PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés après réception du paiement. Le numéro de suivi est transmis par email à
         l'expédition. Les risques sont transférés au client à la remise du colis à l'adresse de livraison qu'il a indiquée.
       </p>

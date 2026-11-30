@@ -26,21 +26,27 @@ describe("site réservé aux professionnels (décision du 2026-09-28)", () => {
     expect(source).not.toMatch(/stripe\.checkout|new Stripe/);
   });
 
-  it("grille : 1 kg 350 €, 3 kg 330 €/kg, 5 kg 310 €/kg, 10 kg 290 €/kg, sachets de 250 g, devis sous 48 h ouvrées", () => {
+  it("grille : 250 g 450 €/kg, 500 g 410 €/kg, 750 g 380 €/kg, 1 kg 350 €, 3 kg 330 €/kg, 5 kg 310 €/kg, 10 kg 290 €/kg, devis sous 48 h ouvrées", () => {
     expect(PRO_TIERS.map((t) => [t.minKg, t.priceCents])).toEqual([
+      [0.25, 45000],
+      [0.5, 41000],
+      [0.75, 38000],
       [1, 35000],
       [3, 33000],
       [5, 31000],
       [10, 29000],
     ]);
     expect(quote(1)?.totalCents).toBe(35000);
-    expect(quote(0.5)).toBeNull();
+    expect(quote(0.25)?.totalCents).toBe(11250);
+    expect(quote(0.3)).toBeNull();
     expect(PRO_PACK_GRAMS).toBe(250);
     expect(PRO_QUOTE_REPLY_HOURS).toBe(48);
   });
 
-  it("un lien de paiement Stripe par palier", () => {
-    for (const tier of PRO_TIERS) expect(PRO_PAYMENT_LINKS[tier.id]).toMatch(/^https:\/\/buy\.stripe\.com\//);
+  it("un lien de paiement Stripe par palier au kilo (liens au sachet à créer après validation)", () => {
+    for (const tier of PRO_TIERS.filter((t) => t.minKg >= 1)) {
+      expect(PRO_PAYMENT_LINKS[tier.id]).toMatch(/^https:\/\/buy\.stripe\.com\//);
+    }
   });
 });
 

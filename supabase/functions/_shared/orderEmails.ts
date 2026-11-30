@@ -144,7 +144,8 @@ export interface ProOrderDetails {
 function businessRows(input: { company?: string | null; siret?: string | null }): EmailRow[] {
   const rows: EmailRow[] = [];
   if (input.company) rows.push(["Société", input.company]);
-  if (input.siret) rows.push(["SIRET", formatSiret(input.siret)]);
+  // Client suisse : numéro IDE (CHE-…) au lieu du SIRET.
+  if (input.siret) rows.push([/^CHE/i.test(input.siret) ? "IDE" : "SIRET", formatSiret(input.siret)]);
   return rows;
 }
 

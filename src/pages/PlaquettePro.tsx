@@ -153,18 +153,18 @@ const PlaquettePro = () => (
           <div className="grid sm:grid-cols-[minmax(0,1fr)_180px] gap-8 items-start">
             <div>
               <Eyebrow>Sachets sous vide de {PRO_PACK_GRAMS} g</Eyebrow>
-              <h2 className="font-serif text-3xl font-light leading-snug mb-4">Au kilo, en stock en France</h2>
+              <h2 className="font-serif text-3xl font-light leading-snug mb-4">Au sachet et au kilo, en stock en France</h2>
               <p className="text-base leading-relaxed text-[#3a3a3a]">
-                Plus que {PRO_STOCK_KG} kg disponibles cette saison. Commandes de {formatKg(PRO_MIN_KG)} à {formatKg(PRO_MAX_KG)}, par tranche de 500 g,
-                livrées en sachets sous vide de {PRO_PACK_GRAMS} g (par exemple, 3 kg = 12 sachets), en France, port inclus,
-                sous {PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.
+                Plus que {PRO_STOCK_KG} kg disponibles cette saison. Commandes de {formatKg(PRO_MIN_KG)} à {formatKg(PRO_MAX_KG)}, par sachet de {PRO_PACK_GRAMS} g
+                (par exemple, 3 kg = 12 sachets), expédiées sous {PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés : port inclus en
+                France, livraison possible en Suisse (port de 15 € sous 1 kg, 20 € dès 1 kg).
               </p>
             </div>
             <img src={productVacuumBag} alt="Morilles séchées en sachet sous vide" className="w-full max-w-[200px] aspect-[4/5] object-cover rounded-sm" />
           </div>
 
           <div>
-            <Eyebrow>Tarifs au kilo — prix nets</Eyebrow>
+            <Eyebrow>Tarifs — prix nets au kilo</Eyebrow>
             <table className="w-full text-base border-collapse">
               <thead>
                 <tr className="border-b border-[#c9a84c]/50 text-left">
@@ -189,7 +189,7 @@ const PlaquettePro = () => (
               </tbody>
             </table>
             <p className="mt-3 text-sm text-[#3a3a3a]">
-              {PRO_TAX_MENTION.fr}. Le prix du palier atteint s'applique à toute la quantité commandée. Port inclus en France.
+              {PRO_TAX_MENTION.fr}. Le prix du palier atteint s'applique à toute la quantité commandée. Port inclus en France ; Suisse : 15 € sous 1 kg, 20 € dès 1 kg.
             </p>
           </div>
 
@@ -272,7 +272,7 @@ const PlaquettePro = () => (
           </div>
 
           <div className="border border-[#d4b25c]/30 rounded-sm px-5 py-4 text-sm text-[#f4efe4]/85 leading-relaxed">
-            {PRO_ONLY_MENTION.fr} {PRO_TAX_MENTION.fr}. Facture avec numéro SIRET. Livraison en France uniquement.
+            {PRO_ONLY_MENTION.fr} {PRO_TAX_MENTION.fr}. Facture avec numéro SIRET. Livraison en France et en Suisse.
           </div>
 
           <p className="text-center text-sm text-[#f4efe4]/75">

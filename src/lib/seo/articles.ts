@@ -7,7 +7,6 @@
 // Marquage des liens dans le texte : [libellé](/chemin) ; gras : **texte**.
 import {
   PRO_MAX_KG,
-  PRO_MIN_KG,
   PRO_PACK_GRAMS,
   PRO_QUOTE_REPLY_HOURS,
   PRO_SAMPLE_GRAMS,
@@ -18,6 +17,9 @@ import {
   formatEurosLocale,
   formatTierPrice,
   quote,
+  formatKg,
+  PRO_QTY_RANGE,
+  PRO_DELIVERY_SUMMARY,
 } from "@/lib/proPricing";
 import { PREORDER_2027, preorderPriceSummary } from "@/lib/preorder";
 import { POT_PRICE_CENTS, POT_SIZES_G } from "@/lib/potAllocation";
@@ -61,6 +63,7 @@ export interface ArticleDef {
 }
 
 const eur = (cents: number) => formatEurosLocale(cents);
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const TAX = PRO_TAX_MENTION.fr;
 const lowest = Math.min(...PRO_TIERS.map((t) => t.priceCents));
 const highest = Math.max(...PRO_TIERS.map((t) => t.priceCents));
@@ -81,7 +84,7 @@ const costPerCover = (priceCents: number, grams: number) => eur(Math.round((pric
 const priceRows = PRO_TIERS.map((tier) => [
   tier.label.fr,
   formatTierPrice(tier),
-  `${tier.minKg} kg : ${eur(tierByKg(tier.minKg).totalCents)}`,
+  `${formatKg(tier.minKg)} : ${eur(tierByKg(tier.minKg).totalCents)}`,
 ]);
 
 export const ARTICLES: readonly ArticleDef[] = [
@@ -91,9 +94,9 @@ export const ARTICLES: readonly ArticleDef[] = [
     metaDescription: `Où acheter des morilles séchées pour un restaurant ou un traiteur : morilles de feu sauvages du Canada, au kilo, de ${formatTierPrice(PRO_TIERS[PRO_TIERS.length - 1])} à ${formatTierPrice(PRO_TIERS[0])} net, port inclus.`,
     eyebrow: "Guide pour les professionnels",
     h1: "Acheter des morilles séchées pour la restauration",
-    lead: `Morilles du Canada vend aux restaurants, traiteurs, épiceries fines et distributeurs des morilles de feu sauvages du Canada, séchées, entières et équeutées, au kilo (de ${PRO_MIN_KG} à ${PRO_MAX_KG} kg), en sachets sous vide de ${PRO_PACK_GRAMS} g. ${eur(lowest)} à ${eur(highest)} le kilo net selon la quantité, port inclus en France, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
+    lead: `Morilles du Canada vend aux restaurants, traiteurs, épiceries fines et distributeurs des morilles de feu sauvages du Canada, séchées, entières et équeutées, au sachet ou au kilo (${PRO_QTY_RANGE.fr}), en sachets sous vide de ${PRO_PACK_GRAMS} g. ${eur(lowest)} à ${eur(highest)} le kilo net selon la quantité, ${PRO_DELIVERY_SUMMARY.fr}, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
     datePublished: "2026-10-01",
-    dateModified: "2026-10-01",
+    dateModified: "2026-11-30",
     keywords: ["acheter morilles séchées", "morilles séchées restaurant", "morilles séchées professionnels", "morilles de feu du Canada", "fournisseur morilles séchées"],
     related: ["/prix-morilles-sechees-kilo-professionnels", "/morille-de-feu-ou-morille-de-culture", "/rehydrater-morilles-sechees-guide-pro", "/morilles-sechees-epicerie-fine"],
     priority: 0.8,
@@ -106,7 +109,7 @@ export const ARTICLES: readonly ArticleDef[] = [
           {
             type: "ul",
             items: [
-              `**Commande en ligne** : quantité au choix de ${PRO_MIN_KG} à ${PRO_MAX_KG} kg, par pas de 500 g, paiement par carte sur une page Stripe sécurisée.`,
+              `**Commande en ligne** : quantité au choix, ${PRO_QTY_RANGE.fr}, paiement par carte sur une page Stripe sécurisée.`,
               `**Devis** : réponse personnelle de Valérian sous ${PRO_QUOTE_REPLY_HOURS} h ouvrées, paiement par virement sur facture possible.`,
               `**Téléphone ou email** : Valérian Vilane, fondateur, est votre interlocuteur unique.`,
             ],
@@ -134,7 +137,7 @@ export const ARTICLES: readonly ArticleDef[] = [
       {
         id: "quantites",
         q: "Quelles quantités et quel conditionnement ?",
-        answer: `De ${PRO_MIN_KG} kg à ${PRO_MAX_KG} kg, par pas de 500 g, dans la limite du stock. Les morilles sont livrées en sachets sous vide de ${PRO_PACK_GRAMS} g : par exemple, 3 kg = 12 sachets.`,
+        answer: `${capitalize(PRO_QTY_RANGE.fr)}, dans la limite du stock. Les morilles sont livrées en sachets sous vide de ${PRO_PACK_GRAMS} g : par exemple, 3 kg = 12 sachets.`,
         blocks: [
           { type: "p", text: `Les épiceries fines peuvent reconditionner les morilles sous leur marque et ajouter, en option, des pots en verre vides de ${potSizes} g à ${potPrice} net le pot : [morilles séchées pour épiceries fines](/morilles-sechees-epicerie-fine).` },
         ],
@@ -142,7 +145,7 @@ export const ARTICLES: readonly ArticleDef[] = [
       {
         id: "conditions",
         q: "Quelles sont les conditions de commande et de livraison ?",
-        answer: `Vente réservée aux professionnels, SIRET demandé. ${TAX}, port inclus, livraison en France uniquement, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés. Paiement à la commande, par carte ou par virement sur facture.`,
+        answer: `Vente réservée aux professionnels, SIRET demandé. ${TAX}, ${PRO_DELIVERY_SUMMARY.fr}, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés. Paiement à la commande, par carte ou par virement sur facture.`,
         blocks: [
           {
             type: "ul",
@@ -176,10 +179,10 @@ export const ARTICLES: readonly ArticleDef[] = [
     path: "/prix-morilles-sechees-kilo-professionnels",
     // Prix dans le titre : la page a 869 impressions pour un CTR de 0,2 % (Search Console, 2026-11-21).
     metaTitle: fitTitle(`Prix morilles séchées au kilo : ${eur(PRO_TIERS[PRO_TIERS.length - 1].priceCents)} à ${eur(PRO_TIERS[0].priceCents)}/kg`),
-    metaDescription: `Morille de feu séchée, prix au kilo pour les professionnels : ${formatTierPrice(PRO_TIERS[0])} (1 kg) à ${formatTierPrice(PRO_TIERS[PRO_TIERS.length - 1])} (10 kg et plus), net, port inclus. Grille et repères de marché.`,
+    metaDescription: `Morille de feu séchée, prix pro au kilo : ${formatTierPrice(PRO_TIERS[0])} (250 g) à ${formatTierPrice(PRO_TIERS[PRO_TIERS.length - 1])} (dès 10 kg), net, port inclus en France. Grille et repères de marché.`,
     eyebrow: "Guide pour les professionnels",
     h1: "Prix des morilles séchées au kilo pour les professionnels",
-    lead: `Chez Morilles du Canada, les morilles de feu sauvages séchées coûtent ${formatTierPrice(PRO_TIERS[0])} pour 1 kg et ${formatTierPrice(PRO_TIERS[PRO_TIERS.length - 1])} à partir de 10 kg. ${TAX}, port inclus en France. Le prix du palier atteint s'applique à toute la quantité commandée.`,
+    lead: `Chez Morilles du Canada, les morilles de feu sauvages séchées coûtent ${formatTierPrice(PRO_TIERS[0])} pour un sachet de 250 g, ${formatTierPrice(tierByKg(1).tier)} pour 1 kg et ${formatTierPrice(PRO_TIERS[PRO_TIERS.length - 1])} à partir de 10 kg. ${TAX}, port inclus en France. Le prix du palier atteint s'applique à toute la quantité commandée.`,
     datePublished: "2026-10-01",
     dateModified: "2026-11-21",
     keywords: ["prix morilles séchées au kilo", "prix de la morille au kilo", "morille de feu prix", "prix morille déshydratée", "prix morilles séchées professionnels", "tarif morilles séchées", "morilles séchées prix kg", "coût morilles par couvert"],
@@ -189,11 +192,11 @@ export const ARTICLES: readonly ArticleDef[] = [
       {
         id: "grille",
         q: "Quelle est la grille de prix au kilo ?",
-        answer: `${PRO_TIERS.map((t) => `${t.label.fr} : ${formatTierPrice(t)}`).join(" ; ")}. Prix nets, de ${PRO_MIN_KG} à ${PRO_MAX_KG} kg par pas de 500 g, port inclus en France.`,
+        answer: `${PRO_TIERS.map((t) => `${t.label.fr} : ${formatTierPrice(t)}`).join(" ; ")}. Prix nets, ${PRO_QTY_RANGE.fr}, port inclus en France.`,
         blocks: [
           {
             type: "table",
-            caption: "Grille professionnelle au kilo (prix nets, port inclus en France)",
+            caption: "Grille professionnelle, au sachet et au kilo (prix nets, port inclus en France)",
             head: ["Quantité", "Prix net au kilo", "Exemple"],
             rows: priceRows,
           },
@@ -219,7 +222,7 @@ export const ARTICLES: readonly ArticleDef[] = [
       {
         id: "compris",
         q: "Que comprend le prix ?",
-        answer: `Les morilles en sachets sous vide de ${PRO_PACK_GRAMS} g, le port en France et une facture avec numéro SIRET. La livraison se fait en France uniquement, l'expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
+        answer: `Les morilles en sachets sous vide de ${PRO_PACK_GRAMS} g, le port en France et une facture avec numéro SIRET. Livraison en France et en Suisse (port de 15 € sous 1 kg et de 20 € dès 1 kg pour la Suisse), expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
         blocks: [
           { type: "p", text: `En option, des pots en verre vides de ${potSizes} g, sans étiquette, à ${potPrice} net le pot (livrés à part des sachets) : voir [morilles séchées pour épiceries fines](/morilles-sechees-epicerie-fine).` },
         ],
@@ -444,7 +447,7 @@ export const ARTICLES: readonly ArticleDef[] = [
         id: "reception",
         q: "Sous quelle forme une épicerie fine reçoit-elle les morilles ?",
         answer: `En sachets sous vide de ${PRO_PACK_GRAMS} g : par exemple, 3 kg = 12 sachets. Les morilles sont entières et équeutées, en variétés mélangées, et peuvent être reconditionnées sous la marque de l'épicerie.`,
-        blocks: [{ type: "p", text: `Quantités de ${PRO_MIN_KG} à ${PRO_MAX_KG} kg par pas de 500 g, livraison en France, port inclus, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés. ${TAX}.` }],
+        blocks: [{ type: "p", text: `Quantités ${PRO_QTY_RANGE.fr}, ${PRO_DELIVERY_SUMMARY.fr}, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés. ${TAX}.` }],
       },
       {
         id: "pots",
@@ -492,7 +495,7 @@ export const ARTICLES: readonly ArticleDef[] = [
     metaDescription: `Morilles de feu séchées pour traiteurs : sachets sous vide de ${PRO_PACK_GRAMS} g, de ${formatTierPrice(PRO_TIERS[PRO_TIERS.length - 1])} à ${formatTierPrice(PRO_TIERS[0])} net, port inclus, quantité par couvert et coût par convive.`,
     eyebrow: "Guide pour les professionnels",
     h1: "Morilles séchées pour traiteurs : formats, quantités et prix",
-    lead: `Les traiteurs reçoivent les morilles de feu sauvages du Canada, séchées, entières et équeutées, en sachets sous vide de ${PRO_PACK_GRAMS} g, de ${PRO_MIN_KG} à ${PRO_MAX_KG} kg, de ${eur(lowest)} à ${eur(highest)} le kilo net selon la quantité. Port inclus en France, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
+    lead: `Les traiteurs reçoivent les morilles de feu sauvages du Canada, séchées, entières et équeutées, en sachets sous vide de ${PRO_PACK_GRAMS} g, ${PRO_QTY_RANGE.fr}, de ${eur(lowest)} à ${eur(highest)} le kilo net selon la quantité. Port inclus en France, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
     datePublished: "2026-10-07",
     dateModified: "2026-10-07",
     keywords: ["morilles séchées traiteur", "morilles séchées pour traiteur événementiel", "morilles séchées quantité par couvert", "fournisseur morilles traiteur", "morilles séchées prix kilo traiteur"],
@@ -502,11 +505,11 @@ export const ARTICLES: readonly ArticleDef[] = [
       {
         id: "formats",
         q: "Quels formats et quels prix pour un traiteur ?",
-        answer: `Des sachets sous vide de ${PRO_PACK_GRAMS} g, de ${PRO_MIN_KG} à ${PRO_MAX_KG} kg par pas de 500 g : par exemple, 3 kg = 12 sachets. Le prix au kilo baisse avec la quantité, et le palier atteint s'applique à toute la commande. Port inclus en France.`,
+        answer: `Des sachets sous vide de ${PRO_PACK_GRAMS} g, ${PRO_QTY_RANGE.fr} : par exemple, 3 kg = 12 sachets. Le prix au kilo baisse avec la quantité, et le palier atteint s'applique à toute la commande. Port inclus en France.`,
         blocks: [
           {
             type: "table",
-            caption: "Grille professionnelle au kilo (prix nets, port inclus en France)",
+            caption: "Grille professionnelle, au sachet et au kilo (prix nets, port inclus en France)",
             head: ["Quantité", "Prix net au kilo", "Exemple"],
             rows: priceRows,
           },
@@ -546,7 +549,7 @@ export const ARTICLES: readonly ArticleDef[] = [
         id: "commander",
         q: "Comment commander pour un événement à date fixe ?",
         answer: `Commandez en ligne ou demandez un devis, que Valérian vous renvoie sous ${PRO_QUOTE_REPLY_HOURS} h ouvrées. Le paiement se fait à la commande, par carte ou par virement sur facture avec SIRET, et l'expédition part sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés : prenez cette marge avant la date de votre prestation.`,
-        blocks: [{ type: "p", text: "[Commander ou demander un devis](/professionnels#commander). Vente réservée aux professionnels, SIRET demandé à la commande ; livraison en France uniquement." }],
+        blocks: [{ type: "p", text: "[Commander ou demander un devis](/professionnels#commander). Vente réservée aux professionnels, SIRET demandé à la commande ; livraison en France et en Suisse." }],
       },
       {
         id: "echantillon",
@@ -560,7 +563,7 @@ export const ARTICLES: readonly ArticleDef[] = [
       {
         id: "minimum",
         q: "Y a-t-il un minimum de commande ?",
-        answer: `Oui : ${PRO_MIN_KG} kg, soit ${PRO_MIN_KG * 4} sachets de ${PRO_PACK_GRAMS} g. Jusqu'à ${PRO_MAX_KG} kg, par pas de 500 g, dans la limite du stock. Chaque commande donne lieu à une facture avec numéro SIRET.`,
+        answer: `Oui : un sachet sous vide de ${PRO_PACK_GRAMS} g. Jusqu'à ${formatKg(PRO_MAX_KG)}, par sachet de ${PRO_PACK_GRAMS} g, dans la limite du stock. Chaque commande donne lieu à une facture avec numéro SIRET.`,
       },
     ],
   },

@@ -29,8 +29,11 @@ export const PREORDER_2027 = {
   countries: ["FR"] as readonly string[],
 } as const;
 
-// Paliers applicables à la précommande (ceux qui commencent sous le maximum de 15 kg).
-export const PREORDER_TIERS: readonly ProTier[] = PRO_TIERS.filter((t) => t.minKg <= PREORDER_2027.maxKg);
+// Paliers applicables à la précommande : de 1 kg (minimum) à 15 kg. Les paliers au sachet (250 à 750 g)
+// ne concernent que la vente du stock en cours.
+export const PREORDER_TIERS: readonly ProTier[] = PRO_TIERS.filter(
+  (t) => t.minKg >= PREORDER_2027.minKg && t.minKg <= PREORDER_2027.maxKg,
+);
 export const PREORDER_MIN_PRICE_CENTS = Math.min(...PREORDER_TIERS.map((t) => t.priceCents));
 export const PREORDER_MAX_PRICE_CENTS = Math.max(...PREORDER_TIERS.map((t) => t.priceCents));
 
