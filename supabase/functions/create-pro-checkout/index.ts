@@ -1,4 +1,4 @@
-// Commande professionnelle au kilo, avec ou sans pots en verre vides : session Stripe Checkout
+// Commande professionnelle (dès un sachet de 250 g, France ou Suisse), avec ou sans pots en verre vides : session Stripe Checkout
 // calculée pour la commande du client. Le client n'envoie que kg, fixed et autoSize ; les montants
 // sont recalculés ici (grille _shared/proPricing.ts, pots _shared/potAllocation.ts).
 // Le stock réel (table stock_morilles) est relu ici : une quantité supérieure est refusée (409).
@@ -83,7 +83,7 @@ serve(async (req) => {
     }
 
     const request = parseProOrderRequest(body);
-    const { locale } = request;
+    const { locale, country } = request;
     const stockKg = await readStockKg();
     const stock = stockKg === null ? null : stockStatus(stockKg);
     if (stock && request.kg > stock.maxKg) {
@@ -96,7 +96,7 @@ serve(async (req) => {
             };
       return jsonResponse({ error: message[locale], code: "insufficient_stock", stockKg: stock.kg }, 409);
     }
-    const order = quoteProOrder({ kg: request.kg, pots: request.pots });
+    const order = quoteProOrder({ kg: request.kg, pots: request.pots, country });
     if (order.ok === false) {
       return jsonResponse({ error: order.error.message[locale], code: order.error.code }, 400);
     }
@@ -139,6 +139,24 @@ serve(async (req) => {
       });
     }
 
+    // Suisse : port facturé en ligne distincte (le préfixe « Frais de livraison » est reconnu par les emails).
+    if (order.shippingCents > 0) {
+      line_items.push({
+        quantity: 1,
+        price_data: {
+          currency: "eur",
+          unit_amount: order.shippingCents,
+          product_data: {
+            name: locale === "en" ? "Frais de livraison — Suisse (shipping to Switzerland)" : "Frais de livraison — Suisse",
+            description:
+              locale === "en"
+                ? "Tracked parcel. Any Swiss import duties, VAT and clearance fees are paid by the recipient."
+                : "Colis suivi. Les éventuels droits et taxes d'importation suisses (TVA comprise) sont à la charge du destinataire.",
+          },
+        },
+      });
+    }
+
     // Métadonnées posées par le serveur : stripe-webhook les relit et recalcule le montant attendu.
     const metadata: Record<string, string> = {
       type: PRO_ORDER_TYPE,
@@ -148,24 +166,53 @@ serve(async (req) => {
       bulk_grams: String(order.pots?.bulkGrams ?? 0),
       morels_cents: String(order.morelsCents),
       pots_cents: String(order.potsCents),
+      country: order.country,
+      shipping_cents: String(order.shippingCents),
       total_cents: String(order.totalCents),
       preparation: formatPreparationList(order.kg, order.pots?.pots ?? null),
       locale,
     };
 
+    const isSwiss = country === "CH";
+    const delivery = isSwiss
+      ? {
+          en: `Delivery in Switzerland, shipped within ${PRO_SHIPPING_BUSINESS_DAYS} business days; import duties and VAT paid by the recipient.`,
+          fr: `Livraison en Suisse, expédition sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés ; droits et TVA d'importation à la charge du destinataire.`,
+        }
+      : {
+          en: `Delivery in France, shipping included, within ${PRO_SHIPPING_BUSINESS_DAYS} business days.`,
+          fr: `Livraison en France, port inclus, sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.`,
+        };
     const terms =
       locale === "en"
-        ? `Trade only. Delivery in France, shipping included, within ${PRO_SHIPPING_BUSINESS_DAYS} business days.${order.pots ? " Jars shipped empty and unlabelled, separately." : ""} ${PRO_TAX_MENTION.en}.`
-        : `Réservé aux professionnels. Livraison en France, port inclus, sous ${PRO_SHIPPING_BUSINESS_DAYS} jours ouvrés.${order.pots ? " Pots livrés vides et sans étiquette, à part." : ""} ${PRO_TAX_MENTION.fr}.`;
+        ? `Trade only. ${delivery.en}${order.pots ? " Jars shipped empty and unlabelled, separately." : ""} ${PRO_TAX_MENTION.en}.`
+        : `Réservé aux professionnels. ${delivery.fr}${order.pots ? " Pots livrés vides et sans étiquette, à part." : ""} ${PRO_TAX_MENTION.fr}.`;
+
+    // Identifiant d'entreprise : SIRET en France, numéro IDE en Suisse (contrôlés par stripe-webhook).
+    const businessIdField: Stripe.Checkout.SessionCreateParams.CustomField = isSwiss
+      ? {
+          key: "ide",
+          label: { type: "custom", custom: locale === "en" ? "Swiss UID (CHE-123.456.789)" : "N° IDE (CHE-123.456.789)" },
+          type: "text",
+          optional: false,
+          text: { minimum_length: 12, maximum_length: 20 },
+        }
+      : {
+          key: "siret",
+          label: { type: "custom", custom: locale === "en" ? "SIRET (14 digits)" : "SIRET (14 chiffres)" },
+          type: "numeric",
+          optional: false,
+          numeric: { minimum_length: 14, maximum_length: 14 },
+        };
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       locale,
       line_items,
-      shipping_address_collection: { allowed_countries: ["FR"] },
+      shipping_address_collection: { allowed_countries: [country] },
       phone_number_collection: { enabled: true },
       customer_creation: "always",
-      // Vente réservée aux professionnels : société et SIRET obligatoires (contrôlés par stripe-webhook).
+      // Vente réservée aux professionnels : société et SIRET (ou IDE suisse) obligatoires.
       custom_fields: [
         {
           key: "company",
@@ -174,13 +221,7 @@ serve(async (req) => {
           optional: false,
           text: { minimum_length: 2, maximum_length: 120 },
         },
-        {
-          key: "siret",
-          label: { type: "custom", custom: locale === "en" ? "SIRET (14 digits)" : "SIRET (14 chiffres)" },
-          type: "numeric",
-          optional: false,
-          numeric: { minimum_length: 14, maximum_length: 14 },
-        },
+        businessIdField,
       ],
       custom_text: { submit: { message: terms } },
       // Code échantillon (geste commercial, à usage unique, dès 1 kg) : créé par stripe-webhook.

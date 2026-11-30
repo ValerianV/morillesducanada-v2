@@ -11,9 +11,12 @@ import {
   PRO_PACK_GRAMS,
   formatEurosLocale,
   formatKg,
+  isShippingCountry,
   isValidProQuantity,
   quote,
+  shippingCents,
   type ProQuote,
+  type ShippingCountry,
 } from "./proPricing.ts";
 
 export const POT_SIZES_G = [12, 30, 45] as const;
@@ -174,6 +177,10 @@ export interface ProOrderQuote {
   // null si le client ne veut pas de pots (ou 0 pot).
   pots: PotAllocation | null;
   potsCents: number;
+  // Pays de livraison et frais de port (0 en France, port inclus ; Suisse : 15 € ou 20 €).
+  country: ShippingCountry;
+  shippingCents: number;
+  // Total payé : morilles + pots + port.
   totalCents: number;
 }
 
@@ -182,6 +189,7 @@ export type ProOrderQuoteResult = ({ ok: true } & ProOrderQuote) | { ok: false; 
 export function quoteProOrder(input: {
   kg: number;
   pots?: PotRequest | null;
+  country?: ShippingCountry;
   stock?: Record<PotSize, number | null>;
   // Quantité maximale commandable (stock de morilles en direct) ; 45 kg par défaut.
   maxKg?: number;
@@ -195,8 +203,8 @@ export function quoteProOrder(input: {
       error: {
         code: "invalid_quantity",
         message: {
-          fr: `Quantité invalide : de 1 kg à ${max}, par pas de 0,5 kg.`,
-          en: `Invalid quantity: 1 kg to ${formatKg(maxKg, "en")}, in 0.5 kg steps.`,
+          fr: `Quantité invalide : de 250 g à ${max}, par sachet de 250 g.`,
+          en: `Invalid quantity: 250 g to ${formatKg(maxKg, "en")}, in 250 g bags.`,
         },
       },
     };
@@ -215,6 +223,8 @@ export function quoteProOrder(input: {
     pots = potCount > 0 ? { pots: counts, gramsInPots, bulkGrams, potCount, potsCents } : null;
   }
   const potsCents = pots?.potsCents ?? 0;
+  const country = input.country ?? "FR";
+  const shipping = shippingCents(country, morels.kg);
   return {
     ok: true,
     kg: morels.kg,
@@ -224,7 +234,9 @@ export function quoteProOrder(input: {
     morelsCents: morels.totalCents,
     pots,
     potsCents,
-    totalCents: morels.totalCents + potsCents,
+    country,
+    shippingCents: shipping,
+    totalCents: morels.totalCents + potsCents + shipping,
   };
 }
 
@@ -232,15 +244,21 @@ export function quoteProOrder(input: {
 
 export class ProOrderValidationError extends Error {}
 
-// Le client n'envoie que kg, fixed et autoSize ; tout le reste est recalculé.
-export function parseProOrderRequest(body: unknown): { kg: number; pots: PotRequest | null; locale: "fr" | "en" } {
+// Le client n'envoie que kg, fixed, autoSize et le pays de livraison ; tout le reste est recalculé.
+export function parseProOrderRequest(
+  body: unknown,
+): { kg: number; pots: PotRequest | null; country: ShippingCountry; locale: "fr" | "en" } {
   if (!body || typeof body !== "object") throw new ProOrderValidationError("Requête invalide");
-  const raw = body as { kg?: unknown; pots?: unknown; locale?: unknown };
+  const raw = body as { kg?: unknown; pots?: unknown; locale?: unknown; country?: unknown };
   if (typeof raw.kg !== "number" || !isValidProQuantity(raw.kg)) {
-    throw new ProOrderValidationError("Quantité invalide : de 1 à 45 kg, par pas de 0,5 kg.");
+    throw new ProOrderValidationError("Quantité invalide : de 250 g à 45 kg, par sachet de 250 g.");
   }
   const locale = raw.locale === "en" ? "en" : "fr";
-  if (raw.pots === null || raw.pots === undefined) return { kg: raw.kg, pots: null, locale };
+  if (raw.country !== undefined && raw.country !== null && !isShippingCountry(raw.country)) {
+    throw new ProOrderValidationError("Pays de livraison non desservi");
+  }
+  const country: ShippingCountry = isShippingCountry(raw.country) ? raw.country : "FR";
+  if (raw.pots === null || raw.pots === undefined) return { kg: raw.kg, pots: null, country, locale };
   if (typeof raw.pots !== "object" || Array.isArray(raw.pots)) throw new ProOrderValidationError("Pots invalides");
   const p = raw.pots as { fixed?: unknown; autoSize?: unknown };
   const autoSize = p.autoSize === null || p.autoSize === undefined ? null : p.autoSize;
@@ -257,7 +275,7 @@ export function parseProOrderRequest(body: unknown): { kg: number; pots: PotRequ
       fixed[size] = value;
     }
   }
-  return { kg: raw.kg, pots: { fixed, autoSize: autoSize as PotSize | null }, locale };
+  return { kg: raw.kg, pots: { fixed, autoSize: autoSize as PotSize | null }, country, locale };
 }
 
 // ─── Libellés partagés (site, Stripe, emails, administration) ──────────────
@@ -279,7 +297,7 @@ export function formatPotsSummary(pots: PotCounts, locale: "fr" | "en" = "fr"): 
 
 // « 2 kg de morilles (8 sachets de 250 g) ».
 export function formatBags(kg: number, bags: number, locale: "fr" | "en" = "fr"): string {
-  const kgLabel = `${nf(locale).format(kg)} kg`;
+  const kgLabel = formatKg(kg, locale);
   if (locale === "en") return `${kgLabel} of morels (${bags} × ${PRO_PACK_GRAMS} g vacuum bag${bags > 1 ? "s" : ""})`;
   return `${kgLabel} de morilles (${bags} sachet${bags > 1 ? "s" : ""} de ${PRO_PACK_GRAMS} g)`;
 }
@@ -288,7 +306,7 @@ export function formatBags(kg: number, bags: number, locale: "fr" | "en" = "fr")
 // « 2 kg = 8 sachets de 250 g · 20 pots de 45 g · 36 pots de 30 g · 0 pot de 12 g ».
 export function formatPreparationList(kg: number, pots: PotCounts | null): string {
   const bags = Math.round((kg * 1000) / PRO_PACK_GRAMS);
-  const parts = [`${nf("fr").format(kg)} kg = ${bags} sachet${bags > 1 ? "s" : ""} de ${PRO_PACK_GRAMS} g`];
+  const parts = [`${formatKg(kg, "fr")} = ${bags} sachet${bags > 1 ? "s" : ""} de ${PRO_PACK_GRAMS} g`];
   if (pots) {
     for (const size of [...POT_SIZES_G].reverse()) parts.push(formatPotLine(pots[size], size, "fr"));
   } else {
@@ -299,7 +317,7 @@ export function formatPreparationList(kg: number, pots: PotCounts | null): strin
 
 // Ligne Stripe des morilles : « Morilles de feu sauvages du Canada — 2 kg (palier 1 kg, 350 €/kg) ».
 export function morelsLineName(order: Pick<ProOrderQuote, "kg" | "morels">, locale: "fr" | "en" = "fr"): string {
-  const kg = `${nf(locale).format(order.kg)} kg`;
+  const kg = formatKg(order.kg, locale);
   const price = `${formatEurosLocale(order.morels.unitPriceCents, locale)}/kg`;
   const tier = order.morels.tier.label[locale];
   return locale === "en"

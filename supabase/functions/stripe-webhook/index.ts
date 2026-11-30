@@ -60,9 +60,11 @@ function customField(session: Stripe.Checkout.Session, key: string): string | nu
 
 function sessionBusiness(session: Stripe.Checkout.Session) {
   const company = customField(session, "company") ?? session.customer_details?.business_name ?? null;
+  // France : SIRET (14 chiffres). Suisse : numéro IDE (CHE-123.456.789), gardé tel quel.
   const rawSiret = customField(session, "siret");
-  const siret = rawSiret ? normalizeSiret(rawSiret) : null;
-  if (siret && !isValidSiret(siret)) {
+  const ide = customField(session, "ide");
+  const siret = rawSiret ? normalizeSiret(rawSiret) : ide;
+  if (rawSiret && siret && !isValidSiret(siret)) {
     console.warn("SIRET invalide (clé de Luhn) saisi au paiement", { sessionId: session.id });
   }
   return { company, siret };
@@ -97,15 +99,18 @@ async function sendOrderConfirmationEmail(
 function proOrderFromSession(session: Stripe.Checkout.Session): ProOrderDetails | null {
   const kg = Number(session.metadata?.kg);
   const pots = parsePotCounts(session.metadata?.pots);
+  // Pays de livraison posé par create-pro-checkout (« FR » par défaut, sessions antérieures au 2026-11-30).
+  const country = session.metadata?.country === "CH" ? "CH" : "FR";
   const order = quoteProOrder({
     kg,
     pots: pots ? { fixed: pots, autoSize: null } : null,
+    country,
     stock: { 12: null, 30: null, 45: null },
   });
   if (order.ok === false) {
     console.error("Commande pro : métadonnées invalides", { sessionId: session.id, kg, pots: session.metadata?.pots });
-    // Contrainte orders_kg_range (1 à 45 kg) : hors plage, la commande est enregistrée sans le détail.
-    return Number.isFinite(kg) && kg >= 1 && kg <= 45
+    // Contrainte orders_kg_range (250 g à 45 kg) : hors plage, la commande est enregistrée sans le détail.
+    return Number.isFinite(kg) && kg >= 0.25 && kg <= 45
       ? { kg, pots, bulkGrams: Math.max(0, Math.round(Number(session.metadata?.bulk_grams) || 0)) }
       : null;
   }
@@ -370,8 +375,8 @@ serve(async (req) => {
     const { shipping, address: shippingAddress } = sessionShippingAddress(session);
 
     // Garde-fou : Stripe limite déjà les pays à la zone payée ; on trace tout écart éventuel.
-    // Liens de paiement pros : livraison en France uniquement, port inclus.
-    if (shippingAddress?.country && shippingAddress.country !== "FR") {
+    // Livraison en France ; en Suisse depuis le 2026-11-30 (commande en ligne, port facturé).
+    if (shippingAddress?.country && shippingAddress.country !== "FR" && shippingAddress.country !== "CH") {
       console.error("Adresse de livraison hors de France", { sessionId: session.id, country: shippingAddress.country });
     }
 

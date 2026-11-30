@@ -161,7 +161,7 @@ export function validateProLead(body: unknown): ProLeadValidation {
     // Devis plafonné au stock de référence (PRO_MAX_KG).
     leadQuote = typeof rawKg === "number" ? quote(rawKg, PRO_MAX_KG) : null;
     if (!leadQuote) {
-      errors.kg = `Quantité invalide : de ${PRO_MIN_KG} kg à ${PRO_MAX_KG} kg, par tranche de 500 g`;
+      errors.kg = `Quantité invalide : de ${formatKg(PRO_MIN_KG)} à ${formatKg(PRO_MAX_KG)}, par sachet de 250 g`;
     } else {
       kg = leadQuote.kg;
     }

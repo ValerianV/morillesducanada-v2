@@ -136,7 +136,10 @@ describe("emails", () => {
     expect(adminSubject(valid.lead)).toBe("[DEVIS] 5 kg — Le Gourmet (Lyon)");
     const oneAndHalf = validateProLead({ ...base, kg: 1.5 });
     expect(oneAndHalf.ok && adminSubject(oneAndHalf.lead)).toBe("[DEVIS] 1,5 kg — Le Gourmet (Lyon)");
-    expect(validateProLead({ ...base, kg: 0.5 }).ok).toBe(false);
+    // Vente dès un sachet de 250 g (2026-11-30).
+    const half = validateProLead({ ...base, kg: 0.5 });
+    expect(half.ok && adminSubject(half.lead)).toBe("[DEVIS] 500 g — Le Gourmet (Lyon)");
+    expect(validateProLead({ ...base, kg: 0.3 }).ok).toBe(false);
     const tasting = validateProLead({ ...base, kind: "degustation", availability: "mardi" });
     expect(tasting.ok && adminSubject(tasting.lead)).toBe("[ÉCHANTILLON] Le Gourmet (Lyon)");
   });

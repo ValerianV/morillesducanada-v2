@@ -3,7 +3,7 @@
 import { escapeHtml, itemLineTotalCents, itemQuantity, safeHttpsUrl, type OrderItemLike } from "./format.ts";
 import { PREORDER_2027 } from "./catalog.ts";
 import { formatSiret } from "./siret.ts";
-import { PRO_PACK_GRAMS, formatEurosLocale } from "./proPricing.ts";
+import { PRO_PACK_GRAMS, formatEurosLocale, formatKg } from "./proPricing.ts";
 import {
   POT_SIZES_G,
   formatGrams,
@@ -144,7 +144,8 @@ export interface ProOrderDetails {
 function businessRows(input: { company?: string | null; siret?: string | null }): EmailRow[] {
   const rows: EmailRow[] = [];
   if (input.company) rows.push(["Société", input.company]);
-  if (input.siret) rows.push(["SIRET", formatSiret(input.siret)]);
+  // Client suisse : numéro IDE (CHE-…) au lieu du SIRET.
+  if (input.siret) rows.push([/^CHE/i.test(input.siret) ? "IDE" : "SIRET", formatSiret(input.siret)]);
   return rows;
 }
 
@@ -165,8 +166,9 @@ export function proOrderDeliveryLines(order: ProOrderDetails): string[] {
   return lines;
 }
 
+// « 250 g », « 1,25 kg » : même format que le site (sachets de 250 g).
 function kgLabel(kg: number): string {
-  return `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 }).format(kg)} kg`;
+  return formatKg(kg, "fr");
 }
 
 // Fondateur : liste de préparation du colis.

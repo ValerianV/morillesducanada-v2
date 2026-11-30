@@ -19,7 +19,8 @@ describe("échantillon payant", () => {
   });
 
   it("ne déduit le prix que sur une commande d'au moins 1 kg", () => {
-    expect(PRO_SAMPLE_CREDIT_MIN_CENTS).toBe(PRO_TIERS[0].priceCents);
+    expect(PRO_SAMPLE_CREDIT_MIN_CENTS).toBe(PRO_TIERS.find((t) => t.id === "1kg")!.priceCents);
+    expect(PRO_SAMPLE_CREDIT_MIN_CENTS).toBe(35000);
   });
 
   it("produit des codes lisibles, sans caractères ambigus", () => {

@@ -58,18 +58,21 @@ describe("JSON-LD offre pro au kilo", () => {
     });
   });
 
-  it("commence à 1 kg, sans offre pro à 500 g", () => {
+  it("commence à un sachet de 250 g, puis par pas de 250 g", () => {
     const eligible = (schema.offers as { eligibleQuantity: { minValue: number; maxValue: number } }[]).map((o) => [
       o.eligibleQuantity.minValue,
       o.eligibleQuantity.maxValue,
     ]);
     expect(eligible).toEqual([
-      [1, 2.5],
-      [3, 4.5],
-      [5, 9.5],
+      [0.25, 0.25],
+      [0.5, 0.5],
+      [0.75, 0.75],
+      [1, 2.75],
+      [3, 4.75],
+      [5, 9.75],
       [10, 23],
     ]);
-    expect(offers.map((o) => Number(o.price))).toEqual([350, 330, 310, 290]);
+    expect(offers.map((o) => Number(o.price))).toEqual([450, 410, 380, 350, 330, 310, 290]);
   });
 
   it("annonce le plus bas prix au kilo de la grille", () => {

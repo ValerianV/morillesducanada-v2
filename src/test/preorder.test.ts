@@ -29,7 +29,8 @@ describe("précommande 2027 : catalogue serveur", () => {
       minKg: 1,
       maxKg: 15,
     });
-    expect(PREORDER_TIERS.map((t) => t.priceCents)).toEqual(PRO_TIERS.map((t) => t.priceCents));
+    // Paliers au kilo seulement : les paliers au sachet (250 à 750 g) ne concernent pas la précommande.
+    expect(PREORDER_TIERS.map((t) => t.priceCents)).toEqual(PRO_TIERS.filter((t) => t.minKg >= 1).map((t) => t.priceCents));
     expect(plain(preorderPriceSummary("fr"))).toBe("350 €/kg dès 1 kg, 330 €/kg dès 3 kg, 310 €/kg dès 5 kg, 290 €/kg dès 10 kg");
   });
 

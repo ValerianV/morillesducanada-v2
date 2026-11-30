@@ -48,7 +48,8 @@ describe("CGV", () => {
   });
 
   it("livre en France, port inclus, sous 5 jours ouvrés, réclamation sous 48 heures, tribunal d'Avignon", () => {
-    expect(text).toContain("livrés en France uniquement, port inclus");
+    expect(text).toContain("livrés en France, port inclus, et en Suisse, port facturé");
+    expect(text).toContain("15 € pour une commande de moins de 1 kg, 20 € à partir de 1 kg");
     expect(text).toContain("sous 5 jours ouvrés");
     expect(text).toContain("dans les 48 heures suivant la réception");
     expect(text).toContain("tribunaux du ressort d'Avignon");

@@ -68,7 +68,7 @@ describe("page /professionnels", () => {
     renderPage();
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual([
-      "Prix des morilles séchées au kilo",
+      "Prix des morilles séchées",
       "Commander et payer en ligne",
       "Pour les professionnels de bouche",
       "Une morille sauvage, cueillie après le feu",
@@ -87,10 +87,11 @@ describe("page /professionnels", () => {
   it("affiche la grille nette et la mention fiscale, sans HT ni expédition en 48/72 h", () => {
     const { container } = renderPage();
     const text = plain(container.textContent);
-    for (const price of ["350 €/kg", "330 €/kg", "310 €/kg", "290 €/kg"]) expect(text).toContain(price);
-    // L'offre pro commence à 1 kg : plus de palier 500 g à 190 €.
-    expect(text).not.toContain("190 €");
-    expect(text).toContain("De 1 kg à 23 kg");
+    for (const price of ["450 €/kg", "410 €/kg", "380 €/kg", "350 €/kg", "330 €/kg", "310 €/kg", "290 €/kg"]) expect(text).toContain(price);
+    // Vente dès un sachet de 250 g (2026-11-30) ; livraison en Suisse avec port.
+    expect(text).toContain("112,50 €");
+    expect(text).toContain("De 250 g à 23 kg");
+    expect(text).toContain("Suisse : port de 15 € sous 1 kg, 20 € dès 1 kg");
     expect(text).toContain("TVA non applicable, art. 293 B du CGI");
     expect(text).not.toMatch(/\bHT\b|5,5 ?%|280/);
     expect(text).not.toMatch(/(exp[ée]di\w*|livr\w*|ship\w*|dispatch\w*)[^.]{0,40}(24|48|72) ?h/i);
@@ -112,21 +113,24 @@ describe("page /professionnels", () => {
   describe("configurateur de commande", () => {
     const summary = () => plain(screen.getByText("Récapitulatif").parentElement!.textContent);
 
-    it("2 kg par défaut, palier et prix au kilo en direct, stepper de 0,5 kg", () => {
+    it("2 kg par défaut, palier et prix au kilo en direct, stepper d'un sachet de 250 g", () => {
       renderPage();
       const input = screen.getByLabelText("Quantité de morilles") as HTMLInputElement;
       expect(input.value).toBe("2");
       expect(summary()).toContain("2 kg de morilles (8 sachets de 250 g)");
       expect(summary()).toContain("700 €");
-      fireEvent.click(screen.getByRole("button", { name: "Ajouter 0,5 kg" }));
-      expect(input.value).toBe("2,5");
+      fireEvent.click(screen.getByRole("button", { name: "Ajouter un sachet de 250 g" }));
+      expect(input.value).toBe("2,25");
       fireEvent.change(input, { target: { value: "3" } });
       expect(plain(document.body.textContent)).toContain("Palier 3 kg et plus · 330 €/kg");
       expect(summary()).toContain("990 €");
       fireEvent.change(input, { target: { value: "9,5" } });
       expect(plain(document.body.textContent)).toContain("le palier suivant est plus avantageux");
-      fireEvent.change(input, { target: { value: "1" } });
-      expect((screen.getByRole("button", { name: "Retirer 0,5 kg" }) as HTMLButtonElement).disabled).toBe(true);
+      fireEvent.change(input, { target: { value: "0,5" } });
+      expect(plain(document.body.textContent)).toContain("Palier 500 g · 410 €/kg");
+      expect(summary()).toContain("205 €");
+      fireEvent.change(input, { target: { value: "0,25" } });
+      expect((screen.getByRole("button", { name: "Retirer un sachet de 250 g" }) as HTMLButtonElement).disabled).toBe(true);
     });
 
     it("pots : 20 pots de 45 g et le reste en 30 g, récapitulatif complet", () => {
@@ -190,9 +194,25 @@ describe("page /professionnels", () => {
       fireEvent.click(screen.getByRole("button", { name: "Valider et payer" }));
       await waitFor(() => expect(assign).toHaveBeenCalledWith("https://checkout.stripe.com/c/pay/cs_test"));
       expect(invoke).toHaveBeenCalledWith("create-pro-checkout", {
-        body: { kg: 2, pots: { fixed: { 12: 0, 45: 20 }, autoSize: 30 }, locale: "fr" },
+        body: { kg: 2, pots: { fixed: { 12: 0, 45: 20 }, autoSize: 30 }, country: "FR", locale: "fr" },
       });
       Object.defineProperty(window, "location", { configurable: true, value: original });
+    });
+
+    it("livraison en Suisse : port de 15 € sous 1 kg, 20 € dès 1 kg, envoyé au serveur", async () => {
+      invoke.mockResolvedValue({ data: null, error: new Error("500") });
+      renderPage();
+      expect(summary()).toContain("Port");
+      expect(summary()).toContain("inclus");
+      fireEvent.click(screen.getByLabelText(/Suisse/));
+      expect(summary()).toContain("20 €");
+      expect(summary()).toContain("720 €");
+      expect(summary()).toContain("Livraison en Suisse");
+      fireEvent.change(screen.getByLabelText("Quantité de morilles"), { target: { value: "0,5" } });
+      expect(summary()).toContain("15 €");
+      expect(summary()).toContain("220 €");
+      fireEvent.click(screen.getByRole("button", { name: "Valider et payer" }));
+      await waitFor(() => expect(invoke).toHaveBeenCalledWith("create-pro-checkout", { body: { kg: 0.5, pots: null, country: "CH", locale: "fr" } }));
     });
 
     it("commande sans pots : pots à null ; erreur affichée si la fonction échoue", async () => {
@@ -200,7 +220,7 @@ describe("page /professionnels", () => {
       renderPage();
       fireEvent.click(screen.getByRole("button", { name: "Valider et payer" }));
       await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Le paiement n'a pas pu être lancé."));
-      expect(invoke).toHaveBeenCalledWith("create-pro-checkout", { body: { kg: 2, pots: null, locale: "fr" } });
+      expect(invoke).toHaveBeenCalledWith("create-pro-checkout", { body: { kg: 2, pots: null, country: "FR", locale: "fr" } });
     });
   });
 
@@ -215,11 +235,10 @@ describe("page /professionnels", () => {
       stock.kg = 3.2;
       renderPage();
       await waitFor(() => expect(screen.getAllByText("Plus que 3 kg disponibles cette saison").length).toBeGreaterThan(0));
-      const plus = screen.getByRole("button", { name: "Ajouter 0,5 kg" }) as HTMLButtonElement;
-      fireEvent.click(plus);
-      fireEvent.click(plus);
+      const plus = screen.getByRole("button", { name: "Ajouter un sachet de 250 g" }) as HTMLButtonElement;
+      for (let i = 0; i < 4; i++) fireEvent.click(plus);
       expect(plus.disabled).toBe(true);
-      expect(plain(document.body.textContent)).toContain("De 1 kg à 3 kg, par pas de 0,5 kg.");
+      expect(plain(document.body.textContent)).toContain("De 250 g à 3 kg, par sachet de 250 g.");
     });
 
     it("à 0 : « Épuisé », paiement fermé, lien vers la précommande", async () => {
