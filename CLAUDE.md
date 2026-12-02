@@ -3,6 +3,7 @@
 Lu automatiquement par chaque agent. Court par design : le détail est dans `docs/`.
 **État du moment** (stock, zone, canaux, ton, envois en cours) : `docs/etat-courant.md`, à lire en premier et à mettre à jour
 par toute session qui apprend un fait nouveau.
+**Où trouver quoi** (état, prospects, relances, envois, factures, règles, scripts) : `docs/INDEX.md`.
 Toute décision nouvelle du fondateur → `docs/decisions.md` d'abord, puis le doc concerné.
 
 ## Mission

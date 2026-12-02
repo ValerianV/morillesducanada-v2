@@ -4,6 +4,17 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 à une nouvelle entrée ; on ne réécrit pas l'historique. Aucune donnée confidentielle ici
 (coûts, plancher, fournisseurs) : elles vont dans `docs/interne/` (non versionné).
 
+## 2026-12-02 — Rangement des dossiers et index
+
+- Décision du fondateur : ranger le projet pour qu'une session ou un agent qui reprend comprenne vite.
+- Carte générale : `docs/INDEX.md` (versionné, sans nom ni chiffre). Index du dossier interne : `docs/interne/README.md`.
+- Envois d'emails : un dossier par envoi, `docs/interne/envois/AAAA-MM-JJ-sujet/`, tant qu'il attend le feu vert ;
+  après l'envoi, le dossier part dans `docs/interne/archives/envois/`. Rien n'est supprimé.
+- `docs/etat-courant.md` ne garde dans « En cours » que ce qui reste ouvert ; les lignes closes vont dans la section
+  « Historique » de `docs/interne/etat-courant-detail.md`.
+- Inchangés : chemins cités par les skills et les tâches planifiées (`etat-courant.md`, `courrier/`, `relances/`,
+  `revues/`, `sante/`, `prospection/`, `secrets.env`, `confidentiel.md`).
+
 ## 2026-11-30 — Vente au sachet de 250 g et livraison en Suisse
 
 - Décision du fondateur : vente dès un sachet sous vide de 250 g (les sachets font 250 g). Nouveaux paliers :
