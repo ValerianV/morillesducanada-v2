@@ -18,6 +18,18 @@ Petits échantillons : une conclusion n'est solide qu'à partir d'environ 30 con
   table de terroir truffe). Les tables étoilées et hôtels 5* n'ont encore rien répondu (0 sur 15).
 - Vague 5 (09/10, 10 tables étoilées ou d'hôtel) : 0 réponse à J+1.
 
+## Mesures au 2026-11-30 (carnet, Gmail, Resend)
+
+| Variante | Contactés | Réponses humaines | Intéressés | Refus |
+|---|---|---|---|---|
+| Alpes, email écrit sans visite (26-29/11, J+1 à J+4) | 16 | 0 | 0 | 0 (1 rebond) |
+| Grossistes, lot non trié (depuis le 14/10, relances 21-29/11) | 9 | 1 | 0 (une question de calibre, pas de prix) | 0 |
+| Suivi de clients (21/11) | au moins 2 | 2 | 0 commande, réassort évoqué | 0 |
+
+Les 56 « RDV demandés » et 27 « relance 2 » comprennent les fiches d'octobre sans suite. Par type d'établissement et
+par zone, les Alpes comptent 4 contacts au plus par zone : non comparable. Tests du 10/10 : aucun n'atteint 30 contacts ;
+ceux qui supposent une visite sont sans objet depuis le 8/11. Aucune conclusion nouvelle (confiance faible).
+
 ## Ce qu'on en conclut (confiance entre parenthèses)
 
 1. **Demander un rendez-vous marche mieux que présenter le produit** : 2 intéressés contre 0 (moyenne).
@@ -73,3 +85,10 @@ Petits échantillons : une conclusion n'est solide qu'à partir d'environ 30 con
 - 2026-11-27 (relances dues) : la liste du 26/11 proposait des appels à froid contraires à l'état du moment (« appel seulement après une réponse ») ; relire cette règle avant de lister des appels. Relances gros du 26/11 non envoyées, sans champ `relance_j5` dans les fiches. Proposition : ajouter dans le skill relances-dues la priorité de l'état du moment sur les appels (à valider).
 - 2026-11-27 (envoi des relances) : l'outil de réponse Gmail cite déjà le message d'origine (ne pas ajouter de citation à la main) et semble transformer l'adresse du site en lien « google.com/url » : écrire le domaine sans qu'il soit cliquable ou vérifier le message envoyé avant la série (confiance moyenne).
 - 2026-11-28 (courrier-du-matin) : 1 rebond sur les 5 envois Resend du 27/11 (épicerie de Megève) : adresse publiée par deux annuaires touristiques, domaine inexistant au DNS, classé « Transient » par Resend. Proposition : contrôler le MX de chaque domaine avant un envoi (à valider).
+- 2026-11-30 (relances dues) : 3 fiches des Alpes ont une relance J+5 datée avant la réouverture de l'établissement (Hameau Albert 1er, Bois Prin, Les Playes). Proposition : dans /prospect-b2b, dater relance_j5 après la réouverture quand elle est connue (à valider).
+- 2026-11-30 (courrier-du-matin) : une relance envoyée le 29/11 depuis un script préparé la veille contenait une phrase écartée par la règle de ton du 29/11 (saison). Proposition : relire chaque script contre les règles de ton juste avant l'envoi (à valider). 4 grossistes relancés sans fiche au carnet.
+- 2026-11-30 (suivi commercial) : 0 réponse sur 16 emails des Alpes à J+4 au plus, trop tôt pour conclure. Propositions à valider : contrôle automatique avant tout envoi (formules interdites, MX du domaine) ; aucun envoi sans fiche au carnet avec sa date de relance.
+- 2026-12-02 (relances dues) : les relances J+5 du 01/12 ne sont pas parties (pas de liste ce jour-là) ; les textes d'origine ne sont pas dans le carnet (`email_texte` vide) et les 9 originaux contiennent des formules interdites depuis le 29/11, ce qui rend la citation « Re: » gênante. Propositions à valider : enregistrer `email_texte` à chaque envoi ; pour ces fils, relance sans recopier la citation (confiance moyenne).
+- 2026-12-02 (nouveaux prospects, Maurienne) : la Maurienne ne donne que 2 tables gastronomiques retenues (1 avec email publié) ; complément en Tarentaise pour atteindre 10 fiches. Les pages des offices de tourisme (valcenis.com, aussois.com, auvergnerhonealpes-tourisme.com) refusent les agents (403) ; les sites officiels et Gault&Millau passent, et une recherche « <nom> email » donne souvent l'adresse dans l'extrait (confiance moyenne, 3 cas).
+- 2026-12-03 (relances dues) : les 11 relances Alpes sont parties le 02/12 au soir mais le carnet n'a pas été mis à jour ; seul le `envoi.log` en gardait la trace. Avant de lister les relances, relire les `envoi.log` récents de `docs/interne/envois/`. Proposition à valider : le script d'envoi met lui-même à jour le carnet (statut, `relance_j12`, identifiant Resend) après chaque statut 200 (confiance haute).
+- 2026-12-05 (relances dues) : les J+5 du 04/12 (vague du 29/11) ne sont pas parties faute de liste ce jour-là, et les 3 J+12 grossistes rédigées le 03/12 attendent toujours un feu vert : les relances validables s'accumulent quand aucune session d'envoi ne suit. Proposition à valider : chaque liste indique une heure d'envoi par défaut et la tâche du lendemain rappelle en tête ce qui n'est pas parti (confiance moyenne).
