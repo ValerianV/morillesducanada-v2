@@ -31,6 +31,20 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+// Rôle porté par un JWT. La signature est déjà vérifiée par la passerelle Supabase
+// (verify_jwt = true dans supabase/config.toml : ne jamais le désactiver pour cette fonction).
+function jwtRole(token: string): string | null {
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const claims = JSON.parse(atob(b64.padEnd(b64.length + ((4 - (b64.length % 4)) % 4), "=")));
+    return typeof claims?.role === "string" ? claims.role : null;
+  } catch {
+    return null;
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -48,7 +62,10 @@ serve(async (req) => {
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice("Bearer ".length).trim() : "";
     if (!token) return jsonResponse({ error: "Unauthorized" }, 401);
 
-    const isServiceRole = timingSafeEqual(token, supabaseServiceKey);
+    // Le déclencheur SQL lit la clé du vault, qui peut différer de la variable d'environnement
+    // (clé régénérée) : on accepte aussi tout JWT service_role validé par la passerelle,
+    // comme process-email-queue.
+    const isServiceRole = timingSafeEqual(token, supabaseServiceKey) || jwtRole(token) === "service_role";
     if (!isServiceRole) {
       const { data: userData, error: userError } = await supabase.auth.getUser(token);
       if (userError || !userData?.user) return jsonResponse({ error: "Unauthorized" }, 401);
