@@ -1,6 +1,6 @@
 import type { JournalArticle } from "./types";
 
-// Recherche du 2026-12-08, réécrite après la relecture de Valérian (ton plus narratif, ses observations de terrain,
+// Recherche du 2026-12-08, réécrite après la relecture de Valérian (ton plus narratif, ses observations de terrain dont les aiguilles tombées après le feu,
 // nombre d'espèces revu d'après Richard et al. 2015). Chaque chiffre vient d'une des sources listées en bas.
 const article: JournalArticle = {
   slug: "pourquoi-morilles-poussent-apres-incendie",
@@ -62,16 +62,17 @@ const article: JournalArticle = {
       id: "terrain",
       h2: "Est-ce ce que l'on voit sur les brûlis du Canada ?",
       answer:
-        "En partie seulement. J'ai vu des groupes de morilles sur des sols complètement brûlés. Mais j'ai aussi vu énormément de morilles sur des tapis d'aiguilles, là où le feu n'avait pas tout consumé.",
+        "Oui, avec un détail que les chiffres ne montrent pas. J'ai vu des groupes de morilles sur des sols complètement brûlés. Mais j'en ai vu aussi énormément sur des tapis d'aiguilles : celles que les arbres brûlés laissent tomber après l'incendie.",
       blocks: [
         {
           type: "p",
           text:
-            "Une étude décrit une forêt, une saison, un feu. Les brûlis du Canada ne se ressemblent pas tous : l'intensité du feu change d'une pente à l'autre, et la forêt aussi. Les chercheurs de Yosemite le reconnaissent eux-mêmes : pour eux, les morilles n'apparaissent que lorsque beaucoup de conditions coïncident, de l'intensité du feu à l'humidité du sol au printemps.",
+            "Ce tapis trompe l'œil. On croirait une zone épargnée par le feu ; c'est au contraire le signe que les arbres au-dessus ont brûlé. Leurs aiguilles grillées tombent dans les semaines et les mois qui suivent, et recouvrent le sol noirci. Au printemps, les morilles percent à travers.",
         },
         {
           type: "p",
-          text: "C'est ce qui rend la cueillette difficile à prévoir. On sait sur quels feux partir. On ne sait jamais à l'avance quel versant donnera.",
+          text:
+            "Pour les chercheurs de Yosemite, les morilles n'apparaissent que lorsque beaucoup de conditions coïncident, de l'intensité du feu à l'humidité du sol au printemps. C'est ce qui rend la cueillette difficile à prévoir. On sait sur quels feux partir. On ne sait jamais à l'avance quel versant donnera.",
         },
       ],
     },
