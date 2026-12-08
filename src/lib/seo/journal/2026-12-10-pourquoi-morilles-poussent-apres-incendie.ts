@@ -67,7 +67,7 @@ const article: JournalArticle = {
         {
           type: "p",
           text:
-            "Ce tapis trompe l'œil. On croirait une zone épargnée par le feu ; c'est au contraire le signe que les arbres au-dessus ont brûlé. Leurs aiguilles grillées tombent dans les semaines et les mois qui suivent, et recouvrent le sol noirci. Au printemps, les morilles percent à travers.",
+            "Ce tapis trompe l'œil. On croirait une zone épargnée par le feu ; c'est au contraire le signe que les arbres au-dessus ont brûlé. Leurs aiguilles grillées tombent après le passage du feu et recouvrent le sol noirci. Au printemps, les morilles percent à travers.",
         },
         {
           type: "p",
