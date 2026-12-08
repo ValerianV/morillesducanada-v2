@@ -1,4 +1,9 @@
 import type { JournalArticle } from "./types";
+import paysageBrulis from "@/assets/landscape-canada.webp";
+import morillesTapisAiguilles from "@/assets/morels/morilles-groupe-foret-brulee.webp";
+import groupeSolBrule from "@/assets/morels/cluster-morilles-grises-incendie.webp";
+import morilleRepousse from "@/assets/morels/morille-vegetation-repousse.webp";
+import caissesRecolte from "@/assets/morels/caisses-recolte-morilles-canada.webp";
 
 // Recherche du 2026-12-08, réécrite après la relecture de Valérian (ton plus narratif, ses observations de terrain dont les aiguilles tombées après le feu,
 // nombre d'espèces revu d'après Richard et al. 2015). Chaque chiffre vient d'une des sources listées en bas.
@@ -11,6 +16,13 @@ const article: JournalArticle = {
   h1: "Pourquoi les morilles poussent-elles après un incendie ? Ce que j'ai vu sur les brûlis, et ce qu'en dit la science",
   lead:
     "Au printemps qui suit un grand feu de forêt, les cueilleurs de morilles partent sur les brûlis. J'en ai fait partie trois saisons, de 2022 à 2024, en Colombie-Britannique et au Yukon. Une question revient toujours : pourquoi les morilles sortent-elles justement là ? La réponse honnête est que personne ne le sait vraiment.",
+  cover: {
+    src: paysageBrulis,
+    width: 1200,
+    height: 675,
+    alt: "Vallée de montagne au Canada, forêt brûlée aux troncs noirs, au soleil couchant",
+    caption: "Un brûlis au Canada. Photo : Valérian Vilane.",
+  },
   datePublished: "2026-12-10",
   dateModified: "2026-12-10",
   keywords: [
@@ -75,6 +87,13 @@ const article: JournalArticle = {
             "Pour les chercheurs de Yosemite, les morilles n'apparaissent que lorsque beaucoup de conditions coïncident, de l'intensité du feu à l'humidité du sol au printemps. C'est ce qui rend la cueillette difficile à prévoir. On sait sur quels feux partir. On ne sait jamais à l'avance quel versant donnera.",
         },
       ],
+      image: {
+        src: morillesTapisAiguilles,
+        width: 600,
+        height: 1067,
+        alt: "Dizaines de morilles sur un tapis d'aiguilles tombées, sous des arbres brûlés",
+        caption: "Un tapis d'aiguilles tombées des arbres brûlés : les morilles percent à travers. Photo : Valérian Vilane.",
+      },
     },
     {
       id: "pourquoi",
@@ -116,6 +135,13 @@ const article: JournalArticle = {
             "En 2012, Michael Kuo et ses collègues ont décrit 19 espèces au Canada et aux États-Unis, dont 14 nouvelles ; certains de ces noms se sont révélés ensuite être des doublons. En 2015, une équipe européenne et américaine (Richard et al.) a remis tout le genre à plat : 22 espèces en Amérique du Nord, 21 en Europe, dont 7 communes aux deux continents. Sur les brûlis de Colombie-Britannique et du Montana, un mémoire de 2020 trouvait surtout deux espèces la première année : Morchella sextelata et Morchella eximia.",
         },
       ],
+      image: {
+        src: groupeSolBrule,
+        width: 600,
+        height: 338,
+        alt: "Groupe de morilles grises sur sol noir après un incendie",
+        caption: "Un groupe de morilles sur sol complètement brûlé. Photo : Valérian Vilane.",
+      },
     },
     {
       id: "foret",
@@ -129,6 +155,13 @@ const article: JournalArticle = {
             "À l'université de la Colombie-Britannique, la mycologue Monika Fischer étudie ces champignons « qui aiment le feu ». Son équipe les retrouve même dans des sols qui n'avaient pas brûlé depuis des siècles : ils attendraient là, sous forme de spores dormantes, le prochain incendie. En 2025, une équipe de l'université de Bologne a montré en laboratoire qu'une morille de feu, Morchella eximia, colonise la terre brûlée et les fragments de charbon.",
         },
       ],
+      image: {
+        src: morilleRepousse,
+        width: 600,
+        height: 1067,
+        alt: "Morille au milieu des jeunes pousses qui repartent sur un brûlis",
+        caption: "La végétation repart déjà autour des morilles. Photo : Valérian Vilane.",
+      },
     },
     {
       id: "rarete",
@@ -142,6 +175,13 @@ const article: JournalArticle = {
             "Rien de tout cela ne se commande. C'est la grande différence avec la morille de culture, qui pousse en serre ou en plein champ. Pour aller plus loin : le [guide de la morille de feu](/guide-morilles-de-feu) et la [différence entre morille de feu et morille de culture](/morille-de-feu-ou-morille-de-culture).",
         },
       ],
+      image: {
+        src: caissesRecolte,
+        width: 600,
+        height: 338,
+        alt: "Cinq caisses de morilles fraîches posées dans l'herbe après la cueillette",
+        caption: "Des morilles fraîches après la cueillette, avant le séchage. Photo : Valérian Vilane.",
+      },
     },
   ],
   sources: [

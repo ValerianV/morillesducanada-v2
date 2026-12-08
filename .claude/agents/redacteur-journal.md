@@ -18,6 +18,8 @@ Méthode :
    `index.ts`. Structure : un `lead` qui répond tout de suite ; 5 à 7 sections dont l'intertitre est la question
    d'un lecteur et la `answer` une réponse directe de 1 à 3 phrases ; 900 à 1 400 mots ; au moins 4 sources.
    `metaTitle` de 50 caractères au plus, `metaDescription` de 120 à 155 caractères.
+   Photos : `cover` et 2 à 4 `image` de section, choisies parmi `src/assets/morels/` et `src/assets/landscape-*.webp`
+   (regarder les fichiers avant de choisir ; légendes sans lieu ni date inventés).
    Liens internes vers les guides existants (`CONTENT_LINK_LABELS` de `src/lib/seo/articles.ts`).
 4. Phrases courtes, une idée par phrase, voix active, vouvoiement, narrateur « je » (Valérian). Pas de superlatif,
    pas d'emoji, pas de prix. Dis ce qui est incertain.

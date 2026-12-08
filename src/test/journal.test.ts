@@ -42,6 +42,18 @@ describe("journal", () => {
     expect(new Set(a.sections.map((s) => s.id)).size).toBe(a.sections.length);
   });
 
+  it.each(JOURNAL.map((a) => [a.slug, a] as const))("%s : photos décrites et légendées", (_slug, a) => {
+    const images = [a.cover, ...a.sections.flatMap((s) => (s.image ? [s.image] : []))];
+    expect(images.length).toBeGreaterThanOrEqual(2);
+    for (const img of images) {
+      expect(img.src).toBeTruthy();
+      expect(img.width).toBeGreaterThan(0);
+      expect(img.height).toBeGreaterThan(0);
+      expect(img.alt.length).toBeGreaterThan(15);
+      expect(img.caption.length).toBeGreaterThan(10);
+    }
+  });
+
   it.each(JOURNAL.map((a) => [a.slug, a] as const))("%s : aucun prix ni promesse commerciale dans le texte", (_slug, a) => {
     // Les prix vivent sur /professionnels (grille unique) : un article daté ne doit pas les figer.
     const text = JSON.stringify([a.lead, a.sections]);

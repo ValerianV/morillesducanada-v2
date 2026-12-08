@@ -18,6 +18,15 @@ export interface JournalSource {
   url: string;
 }
 
+// Photo terrain de Valérian (src/assets), jamais de photo montrant un partenaire au Canada.
+export interface JournalImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface JournalSection {
   id: string;
   // Intertitre (H2), formulé comme la question qu'un lecteur se pose.
@@ -25,6 +34,8 @@ export interface JournalSection {
   // Réponse directe, une à trois phrases : c'est ce que les moteurs de réponse extraient.
   answer: string;
   blocks?: ArticleBlock[];
+  // Photo affichée à la fin de la section.
+  image?: JournalImage;
 }
 
 export interface JournalArticle {
@@ -34,6 +45,8 @@ export interface JournalArticle {
   metaDescription: string;
   h1: string;
   lead: string;
+  // Photo de tête, reprise pour le partage (Open Graph) et le JSON-LD.
+  cover: JournalImage;
   datePublished: string;
   dateModified: string;
   keywords: string[];

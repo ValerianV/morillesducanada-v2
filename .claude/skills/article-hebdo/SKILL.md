@@ -23,6 +23,9 @@ Décision du fondateur : 2026-12-08 (`docs/decisions.md`).
 - Pas de prix, de promesse commerciale, de stock ni de délai dans un article (ils vivent sur `/professionnels`).
 - Narrateur « je » (Valérian), vouvoiement, sobre, sans superlatifs creux ni emojis. Expériences personnelles :
   seulement les faits de `recit.md` ou ce que Valérian a dit lui-même ; sinon, lui poser la question.
+- Photos : une photo de tête (`cover`) et 2 à 4 photos de section, prises dans les photos terrain de Valérian
+  (`src/assets/morels/`, `src/assets/landscape-*.webp`, et toute nouvelle photo qu'il fournit). Jamais de photo
+  trouvée sur le web, jamais de partenaire visible. Légende factuelle : ne pas inventer de lieu ni de date.
 - Originalité : pas de reprise d'un article existant. Apporter un angle (synthèse de plusieurs sources, chiffres
   remis en perspective, lien avec la morille de feu du Canada) et ne pas répéter un sujet de `docs/marketing/journal.md`.
 

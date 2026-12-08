@@ -5,12 +5,27 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Block, renderInline } from "@/components/ArticleBlocks";
 import { CONTENT_LINK_LABELS } from "@/lib/seo/articles";
-import { JOURNAL_THEME_LABELS, journalPath, type JournalArticle as JournalArticleDef } from "@/lib/seo/journal";
+import { JOURNAL_THEME_LABELS, journalPath, type JournalArticle as JournalArticleDef, type JournalImage } from "@/lib/seo/journal";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
-import { FOUNDER_NAME, fitTitle } from "@/lib/seo/site";
+import { FOUNDER_NAME, absoluteUrl, fitTitle } from "@/lib/seo/site";
 
 const dateFr = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+const Photo = ({ image, eager = false }: { image: JournalImage; eager?: boolean }) => (
+  <figure className="my-8">
+    <img
+      src={image.src}
+      width={image.width}
+      height={image.height}
+      alt={image.alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      className="w-full h-auto max-h-[80vh] object-contain rounded-sm bg-card/40"
+    />
+    <figcaption className="mt-2 text-sm text-foreground/70">{image.caption}</figcaption>
+  </figure>
+);
 
 const JournalArticle = ({ article }: { article: JournalArticleDef }) => {
   const path = journalPath(article.slug);
@@ -21,6 +36,7 @@ const JournalArticle = ({ article }: { article: JournalArticleDef }) => {
         description={article.metaDescription}
         path={path}
         type="article"
+        image={{ url: article.cover.src, width: article.cover.width, height: article.cover.height, alt: article.cover.alt }}
         jsonLd={[
           {
             ...articleSchema({
@@ -31,6 +47,7 @@ const JournalArticle = ({ article }: { article: JournalArticleDef }) => {
               dateModified: article.dateModified,
               keywords: article.keywords,
             }),
+            image: absoluteUrl(article.cover.src),
             articleSection: JOURNAL_THEME_LABELS[article.theme],
             citation: article.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })),
           },
@@ -62,6 +79,7 @@ const JournalArticle = ({ article }: { article: JournalArticleDef }) => {
               )}
               .
             </p>
+            <Photo image={article.cover} eager />
           </header>
 
           {article.sections.map((section) => (
@@ -71,6 +89,7 @@ const JournalArticle = ({ article }: { article: JournalArticleDef }) => {
                 <p className="text-lg text-foreground leading-relaxed font-medium">{renderInline(section.answer)}</p>
                 {section.blocks?.map((block, i) => <Block key={i} block={block} />)}
               </div>
+              {section.image && <Photo image={section.image} />}
             </section>
           ))}
 

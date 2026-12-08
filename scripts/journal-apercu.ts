@@ -25,10 +25,13 @@ const out = [
   "",
   a.lead,
   "",
+  `*[Photo : ${a.cover.caption}]*`,
+  "",
 ];
 for (const s of a.sections) {
   out.push(`## ${s.h2}`, "", `**${s.answer}**`, "");
   for (const b of s.blocks ?? []) out.push(block(b), "");
+  if (s.image) out.push(`*[Photo : ${s.image.caption}]*`, "");
 }
 out.push("## Sources", "", ...a.sources.map((s, i) => `${i + 1}. ${s.label} ${s.url}`), "");
 console.log(out.join("\n"));
