@@ -49,6 +49,7 @@ Dernière mise à jour : 2026-11-28 (matin).
 
 Noms des prospects et détail : carnet de démarchage et `docs/interne/etat-courant-detail.md` (non versionné).
 
+- 2026-12-08 : Journal hebdomadaire (décision du jour) : un article de fond par semaine (histoire, cuisine, science), préparé le jeudi par une tâche cloud (`/article-hebdo`), **publié seulement après relecture et feu vert de Valérian**. Premier article en attente de relecture : PR #15.
 - 2026-11-26 : 7 restaurants des Alpes écrits par email (voir le carnet) : **relance le 2026-12-01** (champ `relance_j5` du carnet).
 - 2026-11-26 : une restauratrice d'Avignon a répondu, Valérian lui a répondu ; un client d'Avignon relancé sur WhatsApp.
 - 2026-11-21 : 9 grossistes écrits pour le lot ; relances le 26/11 et routine cloud de contrôle le 28/11.
