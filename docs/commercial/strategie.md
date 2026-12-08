@@ -112,7 +112,8 @@ l'ordre des canaux ci-dessus. Chaque vague la vérifie, et le rapport de vague s
    canal, le nombre d'envois et les réponses. Avant une vague depuis une adresse ou un outil nouveau, un envoi test vers
    une boîte Gmail et une boîte Outlook vérifie l'arrivée en boîte principale.
 
-En attente de la décision de Valérian (ce n'est pas une règle) : offrir ou non le pot de 30 g aux tables étoilées ciblées.
+Échantillon (décision du 2026-12-08) : le pot de 30 g reste toujours payant (20 € + 6,90 € de port), y compris pour les
+tables étoilées. On teste le canal, le chef nommé et le moment, pas la gratuité.
 
 ## Suivi : le carnet de démarchage est la seule source de vérité
 

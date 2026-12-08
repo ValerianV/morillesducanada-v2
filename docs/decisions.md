@@ -10,7 +10,7 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 - Règle du bon commercial en six points (chaud avant froid, écrire à une personne, demander une réponse et pas un
   achat, mardi–jeudi 9 h – 10 h 30, relancer par un autre canal, juger sur 20 envois) : `docs/commercial/strategie.md`,
   avec l'analyse des causes. Elle remplace « appel seulement après une réponse ». Appliquée par `/prospect-b2b`.
-- En attente : pot de 30 g offert ou non aux tables étoilées ciblées.
+- Pot de 30 g : toujours payant (20 € + 6,90 € de port), y compris pour les tables étoilées (choix de Valérian le 08/12).
 
 ## 2026-12-02 — Rangement des dossiers et index
 
