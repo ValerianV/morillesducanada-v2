@@ -41,3 +41,11 @@ oblige à les employer doit d'abord être validé par le fondateur.
 
 - 2026-12-08 : premier article (science). Les études de terrain donnent des chiffres solides ; les mécanismes restent
   des hypothèses : le dire clairement plutôt que trancher.
+- 2026-12-08, relecture de Valérian sur le premier article :
+  - Ton : trop formel et lourd. Raconter une histoire, phrases courtes, partir du terrain ; moins de chiffres en rafale.
+  - Faits : une seule étude (Yosemite) ne vaut pas règle générale. Valérian a vu beaucoup de morilles sur des tapis
+    d'aiguilles mal brûlés, et aussi des groupes sur sol complètement brûlé. Toujours confronter une étude au terrain.
+  - Vérifier les chiffres de synthèse avec la source la plus récente (espèces : Richard et al. 2015, pas seulement Kuo 2012).
+  - Vécu de Valérian réutilisable : jamais retourné sur un feu la 2e année ; les cueilleurs qui l'ont fait trouvaient
+    moins de 10 % des morilles de la 1re année, jamais rentable pour un professionnel.
+

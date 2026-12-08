@@ -1,15 +1,16 @@
 import type { JournalArticle } from "./types";
 
-// Recherche du 2026-12-08 : chaque chiffre ci-dessous vient d'une des sources listées en bas.
+// Recherche du 2026-12-08, réécrite après la relecture de Valérian (ton plus narratif, ses observations de terrain,
+// nombre d'espèces revu d'après Richard et al. 2015). Chaque chiffre vient d'une des sources listées en bas.
 const article: JournalArticle = {
   slug: "pourquoi-morilles-poussent-apres-incendie",
   theme: "science",
   metaTitle: "Pourquoi les morilles poussent après un incendie",
   metaDescription:
-    "Morilles de feu : ce que les études de terrain mesurent, les hypothèses des chercheurs et ce qui reste inexpliqué. Synthèse sourcée.",
-  h1: "Pourquoi les morilles poussent-elles après un incendie ? Ce que sait la science, et ce qu'elle ignore",
+    "Morilles de feu : ce que j'ai vu sur les brûlis du Canada, ce que les chercheurs ont mesuré, et l'énigme qu'ils n'ont toujours pas résolue.",
+  h1: "Pourquoi les morilles poussent-elles après un incendie ? Ce que j'ai vu sur les brûlis, et ce qu'en dit la science",
   lead:
-    "Le printemps qui suit un incendie de forêt, certaines espèces de morilles sortent en grand nombre sur le sol brûlé, puis se raréfient dès l'année suivante. Les chercheurs savent décrire où et quand elles apparaissent. Ils ne savent pas encore expliquer pourquoi.",
+    "Au printemps qui suit un grand feu de forêt, les cueilleurs de morilles partent sur les brûlis. J'en ai fait partie trois saisons, de 2022 à 2024, en Colombie-Britannique et au Yukon. Une question revient toujours : pourquoi les morilles sortent-elles justement là ? La réponse honnête est que personne ne le sait vraiment.",
   datePublished: "2026-12-10",
   dateModified: "2026-12-10",
   keywords: [
@@ -17,89 +18,101 @@ const article: JournalArticle = {
     "pourquoi les morilles poussent après un incendie",
     "morilles après incendie",
     "champignons pyrophiles",
-    "morilles brûlis",
+    "espèces de morilles",
   ],
   related: ["/guide-morilles-de-feu", "/morille-de-feu-ou-morille-de-culture", "/valerian-vilane"],
   sections: [
     {
-      id: "enigme",
-      h2: "Sait-on pourquoi les morilles poussent après un feu ?",
+      id: "printemps",
+      h2: "Que se passe-t-il au printemps sur un brûlis ?",
       answer:
-        "Non, pas avec certitude. En 2016, l'écologue Alina Cansler, coautrice d'une étude de référence sur les morilles de feu, le résumait ainsi : « Nous ne savons pas pourquoi ces espèces fructifient après un feu » ; les théories existantes n'avaient pas été testées scientifiquement.",
+        "La forêt brûle pendant l'été ou l'automne. Au printemps suivant, sur le sol noirci, certaines morilles sortent en grand nombre. L'année d'après, elles sont déjà beaucoup plus rares.",
       blocks: [
         {
           type: "p",
           text:
-            "Le phénomène, lui, est bien documenté. Le guide du Service des forêts des États-Unis consacré aux morilles de l'Ouest américain (Pilz et al., 2007) décrit des espèces qui ne sortent « qu'un an ou deux après les incendies », à côté d'autres qui fructifient chaque année en forêt non brûlée. Le gouvernement des Territoires du Nord-Ouest, au Canada, rappelle de son côté que les morilles se récoltent en grand nombre sur les zones brûlées, surtout la première année après le feu.",
+            "Ce rythme est connu depuis longtemps. Le guide du Service des forêts des États-Unis consacré aux morilles de l'Ouest américain (Pilz et al., 2007) décrit des espèces qui ne sortent « qu'un an ou deux après les incendies ». Au Canada, le gouvernement des Territoires du Nord-Ouest le dit simplement : les morilles se récoltent en grand nombre sur les zones brûlées, surtout la première année.",
+        },
+        {
+          type: "p",
+          text:
+            "Je ne suis jamais retourné sur un feu la deuxième année. Des cueilleurs qui l'ont fait pour vérifier me l'ont raconté : ils trouvaient moins d'une morille sur dix par rapport à la première année. Jamais assez pour en vivre. Le guide américain va dans le même sens : la deuxième année, ces morilles sortent en quantité réduite, parfois plus du tout.",
+        },
+      ],
+    },
+    {
+      id: "yosemite",
+      h2: "Qu'ont compté les chercheurs sur un brûlis ?",
+      answer:
+        "À Yosemite, en Californie, une équipe a fouillé une forêt brûlée placette par placette. Elle a trouvé les morilles presque uniquement là où le sol avait entièrement brûlé, et en petits groupes.",
+      blocks: [
+        {
+          type: "p",
+          text:
+            "La parcelle de recherche avait brûlé en septembre 2013. En mai 2014, l'équipe d'Andrew Larson, de l'université du Montana, l'a quadrillée : 1 119 petites placettes inspectées, 595 morilles comptées. Là où moins de la moitié du sol avait brûlé, elle n'en a trouvé aucune. Et quand elle en trouvait une, il y en avait souvent d'autres à moins de sept mètres.",
+        },
+        {
+          type: "p",
+          text:
+            "Les auteurs en ont tiré une conclusion rassurante : les forêts brûlées du parc pourraient produire plus d'un million de morilles par an, et la cueillette de loisir ne menace pas la ressource.",
         },
       ],
     },
     {
       id: "terrain",
-      h2: "Que mesurent les études de terrain ?",
+      h2: "Est-ce ce que l'on voit sur les brûlis du Canada ?",
       answer:
-        "Une étude publiée en 2016 dans Forest Ecology and Management a compté les morilles sur 25,6 hectares de forêt brûlée du parc de Yosemite : elles n'apparaissaient que là où le sol avait entièrement ou presque entièrement brûlé, et poussaient groupées.",
+        "En partie seulement. J'ai vu des groupes de morilles sur des sols complètement brûlés. Mais j'ai aussi vu énormément de morilles sur des tapis d'aiguilles, là où le feu n'avait pas tout consumé.",
       blocks: [
         {
           type: "p",
           text:
-            "L'équipe d'Andrew Larson (université du Montana) a travaillé sur une parcelle de recherche brûlée en septembre 2013, lors de la lutte contre le Rim Fire ; plus de 70 % des arbres y avaient péri. En mai 2014, elle a inspecté 1 119 petites placettes réparties régulièrement.",
-        },
-        {
-          type: "ul",
-          items: [
-            "**595 morilles** trouvées, présentes dans **17,8 %** des placettes, jusqu'à 16 dans une seule placette de 3,14 m².",
-            "**Aucune morille** là où moins de la moitié de la surface du sol avait brûlé, et seulement quelques-unes entre 50 et 99 % de surface brûlée.",
-            "**Des morilles groupées** : en trouver une rendait probable d'en trouver d'autres dans un rayon de 7 mètres, plus encore dans un rayon de 3 mètres.",
-            "Selon les auteurs, les forêts de sapins blancs brûlées de Yosemite pourraient produire plus d'un million de morilles par an en moyenne, une récolte de loisir ne menaçant pas la ressource.",
-          ],
+            "Une étude décrit une forêt, une saison, un feu. Les brûlis du Canada ne se ressemblent pas tous : l'intensité du feu change d'une pente à l'autre, et la forêt aussi. Les chercheurs de Yosemite le reconnaissent eux-mêmes : pour eux, les morilles n'apparaissent que lorsque beaucoup de conditions coïncident, de l'intensité du feu à l'humidité du sol au printemps.",
         },
         {
           type: "p",
-          text:
-            "Le calendrier est tout aussi net. D'après Pilz et al., certaines espèces de morilles sortent en abondance le premier printemps ou le premier été après le feu, puis en quantité réduite la deuxième année ; d'autres, liées au brûlis, ne réapparaissent qu'en très faible quantité, voire plus du tout. À l'inverse, une espèce de morille noire ne fructifie sur sol brûlé qu'à partir du deuxième printemps.",
+          text: "C'est ce qui rend la cueillette difficile à prévoir. On sait sur quels feux partir. On ne sait jamais à l'avance quel versant donnera.",
         },
       ],
     },
     {
-      id: "hypotheses",
-      h2: "Quelles hypothèses avancent les chercheurs ?",
+      id: "pourquoi",
+      h2: "Pourquoi le feu fait-il sortir les morilles ?",
       answer:
-        "Plusieurs pistes, sans qu'aucune ne soit démontrée : la mort des arbres, la disparition de la litière, un sol plus chaud, un afflux de minéraux, moins de concurrence, et des formes de survie du champignon dans le sol.",
+        "Personne ne le sait avec certitude. En 2016, l'écologue Alina Cansler, coautrice de l'étude de Yosemite, le disait sans détour : « Nous ne savons pas pourquoi ces espèces fructifient après un feu. »",
       blocks: [
+        {
+          type: "p",
+          text: "Les chercheurs ont plusieurs pistes. Aucune n'est démontrée, et plusieurs jouent sans doute ensemble :",
+        },
         {
           type: "ul",
           items: [
-            "**La mort des arbres.** Les morilles vivent en lien étroit avec les arbres. Quand ceux-ci meurent, le champignon perdrait sa source de nourriture et réagirait en produisant ses fructifications, c'est-à-dire les morilles. Pilz et al. notent que beaucoup de morilles fructifient près d'arbres déclinants ou morts, y compris hors incendie.",
-            "**Un sol mis à nu.** Le feu consume la couche d'aiguilles et d'humus qui pourrait gêner la sortie des morilles.",
-            "**Un sol qui se réchauffe plus vite.** La surface noircie absorbe mieux le rayonnement infrarouge : au printemps, le sol brûlé se réchauffe plus tôt que le sol voisin (Pilz et al.).",
-            "**Un afflux de minéraux** libérés par les arbres et les aiguilles brûlés, et une chimie du sol modifiée (pH notamment).",
-            "**Moins de concurrence** : le feu élimine une partie des autres organismes du sol.",
-            "**Des réserves dormantes.** Le mycélium des morilles peut former des sclérotes, des masses compactes qui stockent des réserves ; Pilz et al. y voient une étape possible avant la fructification.",
+            "**Les arbres meurent.** La morille vit en lien étroit avec eux. Privée de cette source de nourriture, elle réagirait en produisant ses fructifications : les morilles.",
+            "**Le sol est mis à nu.** Le feu consume l'humus qui pourrait gêner leur sortie.",
+            "**Le sol noir chauffe plus vite.** Il absorbe mieux le rayonnement et se réchauffe plus tôt au printemps (Pilz et al.).",
+            "**Les cendres apportent des minéraux** et changent la chimie du sol.",
+            "**La concurrence disparaît** : le feu élimine une partie des autres organismes du sol.",
+            "**La morille a des réserves.** Elle peut former des sclérotes, de petites masses qui stockent de quoi fructifier vite.",
           ],
-        },
-        {
-          type: "p",
-          text:
-            "Pour les auteurs de l'étude de Yosemite, les morilles n'apparaîtraient que lorsque beaucoup de conditions coïncident : l'emplacement du champignon avant le feu, ce qui survit à l'incendie, la position des arbres, l'intensité du feu, puis la température et l'humidité du sol au printemps.",
         },
       ],
     },
     {
       id: "especes",
-      h2: "Les morilles de feu sont-elles des espèces à part ?",
+      h2: "Combien existe-t-il d'espèces de morilles ?",
       answer:
-        "En partie. La révision du genre publiée en 2012 dans la revue Mycologia distingue 19 espèces de morilles au Canada et aux États-Unis, dont 14 nouvellement décrites. Sur les brûlis de la première année, ce sont quelques espèces précises qui dominent, comme Morchella sextelata.",
+        "Beaucoup plus qu'on ne le croyait. En 2015, une révision fondée sur l'ADN reconnaissait 65 espèces dans le monde, dont 22 en Amérique du Nord. Sur les brûlis, quelques-unes font l'essentiel de la récolte.",
       blocks: [
         {
           type: "p",
           text:
-            "Ce travail de Michael Kuo et de ses coauteurs repose sur l'ADN : à l'œil, beaucoup de morilles se ressemblent. Avec les travaux qui l'ont précédé, il établit qu'il existe dans le monde au moins 50 espèces de morilles, la plupart propres à un seul continent.",
+            "Sur le terrain, j'avais l'impression d'en voir bien plus qu'une poignée : des brunes, des blondes, des grises, de toutes les formes et de toutes les tailles. Les mycologues ont longtemps eu le même mal à s'accorder : selon les auteurs, on comptait de 3 à 34 espèces. Aujourd'hui, ils ne se fient plus à l'œil. C'est l'ADN qui tranche.",
         },
         {
           type: "p",
           text:
-            "Un mémoire de l'université du Wisconsin à La Crosse (Annie Schauster, 2020) a suivi des brûlis en Colombie-Britannique et au Montana. La première année, Morchella sextelata et Morchella eximia dominaient ; dès la deuxième année, des espèces non liées au feu prenaient le relais. L'analyse de leur génome suggère que ces morilles de feu se dispersent largement par leurs spores et persistent entre deux incendies sous forme de nombreux petits individus dormants.",
+            "En 2012, Michael Kuo et ses collègues ont décrit 19 espèces au Canada et aux États-Unis, dont 14 nouvelles ; certains de ces noms se sont révélés ensuite être des doublons. En 2015, une équipe européenne et américaine (Richard et al.) a remis tout le genre à plat : 22 espèces en Amérique du Nord, 21 en Europe, dont 7 communes aux deux continents. Sur les brûlis de Colombie-Britannique et du Montana, un mémoire de 2020 trouvait surtout deux espèces la première année : Morchella sextelata et Morchella eximia.",
         },
       ],
     },
@@ -107,35 +120,25 @@ const article: JournalArticle = {
       id: "foret",
       h2: "À quoi servent ces champignons dans une forêt brûlée ?",
       answer:
-        "Ils font partie des premiers êtres vivants à recoloniser le sol. Leurs filaments retiennent la terre, aident l'eau à pénétrer un sol devenu hydrophobe et dégradent le charbon, ce qui relance le cycle des nutriments.",
+        "Ils sont parmi les premiers à revenir. Leurs filaments retiennent la terre et dégradent le charbon : ils aident la forêt à repartir.",
       blocks: [
         {
           type: "p",
           text:
-            "À l'université de la Colombie-Britannique, la mycologue Monika Fischer étudie ces champignons dits pyrophiles, « qui aiment le feu ». Son équipe retrouve les mêmes champignons pyrophiles dans des zones qui n'avaient pas brûlé depuis des siècles : elles attendraient dans le sol sous forme de spores dormantes plutôt que d'arriver par le vent. La morille est l'espèce comestible la plus connue de ce groupe ; elle sort souvent au printemps sur les zones brûlées l'année précédente.",
-        },
-        {
-          type: "p",
-          text:
-            "En 2025, une équipe de l'université de Bologne a cultivé Morchella eximia en laboratoire sur de la terre prélevée un mois après un incendie de pinède, en Toscane. Le champignon a colonisé la terre brûlée et les fragments de charbon, dont il a modifié la structure chimique. Les auteurs y voient un indice : les morilles de feu pourraient participer à la dégradation du charbon, un rôle qui reste à confirmer.",
+            "À l'université de la Colombie-Britannique, la mycologue Monika Fischer étudie ces champignons « qui aiment le feu ». Son équipe les retrouve même dans des sols qui n'avaient pas brûlé depuis des siècles : ils attendraient là, sous forme de spores dormantes, le prochain incendie. En 2025, une équipe de l'université de Bologne a montré en laboratoire qu'une morille de feu, Morchella eximia, colonise la terre brûlée et les fragments de charbon.",
         },
       ],
     },
     {
-      id: "consequences",
-      h2: "Qu'est-ce que cela change pour la morille que l'on achète ?",
+      id: "rarete",
+      h2: "Qu'est-ce que cela change pour la morille que vous achetez ?",
       answer:
-        "Une morille de feu sauvage dépend d'un incendie de l'année précédente et d'un printemps favorable. Chaque saison, les zones de cueillette changent : c'est l'une des raisons de sa rareté et de son prix.",
+        "Une morille de feu dépend d'un incendie de l'année précédente et d'un printemps favorable. Chaque saison, il faut trouver de nouveaux brûlis. C'est ce qui fait sa rareté, et son prix.",
       blocks: [
         {
           type: "p",
           text:
-            "J'ai cueilli des morilles de feu pendant trois saisons, de 2022 à 2024, en Colombie-Britannique et au Yukon. Les cueilleurs suivent les feux de l'été précédent ; un brûlis donne surtout une saison, puis il faut en trouver un autre. Rien de tout cela ne se commande : c'est ce qui sépare la morille de feu de la morille de culture, qui pousse en serre ou en plein champ.",
-        },
-        {
-          type: "p",
-          text:
-            "Pour aller plus loin : le [guide de la morille de feu](/guide-morilles-de-feu) et la [différence entre morille de feu et morille de culture](/morille-de-feu-ou-morille-de-culture).",
+            "Rien de tout cela ne se commande. C'est la grande différence avec la morille de culture, qui pousse en serre ou en plein champ. Pour aller plus loin : le [guide de la morille de feu](/guide-morilles-de-feu) et la [différence entre morille de feu et morille de culture](/morille-de-feu-ou-morille-de-culture).",
         },
       ],
     },
@@ -161,8 +164,17 @@ const article: JournalArticle = {
     },
     {
       label:
+        "Richard F., Bellanger J.-M., Clowez P. et al. « True morels (Morchella, Pezizales) of Europe and North America: evolutionary relationships inferred from multilocus data and a unified taxonomy ». Mycologia, vol. 107, n° 2, p. 359-382, 2015.",
+      url: "https://treebase.org/treebase-web/search/study/summary.html?id=16395",
+    },
+    {
+      label:
         "Kuo M., Dewsbury D. R., O'Donnell K. et al. « Taxonomic revision of true morels (Morchella) in Canada and the United States ». Mycologia, vol. 104, 2012.",
       url: "https://scholars.eiu.edu/en/publications/taxonomic-revision-of-true-morels-morchella-in-canada-and-the-uni/",
+    },
+    {
+      label: "Wikipédia (anglais). « Morchella » : nombre d'espèces reconnues selon les auteurs, des années 1930 à aujourd'hui.",
+      url: "https://en.wikipedia.org/wiki/Morchella",
     },
     {
       label:
