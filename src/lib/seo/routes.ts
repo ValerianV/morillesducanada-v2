@@ -1,6 +1,7 @@
 export type ChangeFreq = "daily" | "weekly" | "monthly" | "yearly";
 
 import { ARTICLES } from "./articles";
+import { JOURNAL, journalPath } from "./journal";
 
 export interface IndexableRoute {
   path: string;
@@ -23,6 +24,14 @@ export const STATIC_ROUTES: IndexableRoute[] = [
     changefreq: "monthly",
     lastmod: article.dateModified,
     sources: ["src/lib/seo/articles.ts", "src/pages/ContentArticle.tsx"],
+  })),
+  { path: "/journal", priority: 0.6, changefreq: "weekly", lastmod: JOURNAL[0]?.dateModified, sources: ["src/pages/Journal.tsx", "src/lib/seo/journal"] },
+  ...JOURNAL.map((article): IndexableRoute => ({
+    path: journalPath(article.slug),
+    priority: 0.6,
+    changefreq: "monthly",
+    lastmod: article.dateModified,
+    sources: ["src/lib/seo/journal", "src/pages/JournalArticle.tsx"],
   })),
   { path: "/guide-morilles-de-feu", priority: 0.7, changefreq: "monthly", sources: ["src/pages/GuideMorellesDeFeu.tsx"] },
   { path: "/valerian-vilane", priority: 0.7, changefreq: "monthly", sources: ["src/pages/Fondateur.tsx", "src/lib/seo/schema.ts"] },

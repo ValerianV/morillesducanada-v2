@@ -1,82 +1,12 @@
-import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { CONTENT_LINK_LABELS, type ArticleBlock, type ArticleDef } from "@/lib/seo/articles";
+import { CONTENT_LINK_LABELS, type ArticleDef } from "@/lib/seo/articles";
+import { Block, renderInline } from "@/components/ArticleBlocks";
 import { articleSchema, breadcrumbSchema, faqPageSchema } from "@/lib/seo/schema";
 import { FOUNDER_NAME } from "@/lib/seo/site";
-
-const INLINE = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
-
-// Texte avec liens [libellé](/chemin) et gras **texte**.
-function renderInline(text: string): ReactNode {
-  return text.split(INLINE).map((part, i) => {
-    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
-    if (link) {
-      return (
-        <Link key={i} to={link[2]} className="text-primary hover:text-gold-light underline underline-offset-4">
-          {link[1]}
-        </Link>
-      );
-    }
-    const bold = /^\*\*([^*]+)\*\*$/.exec(part);
-    if (bold) return <strong key={i} className="text-foreground">{bold[1]}</strong>;
-    return <Fragment key={i}>{part}</Fragment>;
-  });
-}
-
-function Block({ block }: { block: ArticleBlock }) {
-  switch (block.type) {
-    case "p":
-      return <p className="text-lg text-foreground/85 leading-relaxed">{renderInline(block.text)}</p>;
-    case "ul":
-      return (
-        <ul className="list-disc pl-6 space-y-2 text-lg text-foreground/85 leading-relaxed">
-          {block.items.map((item) => (
-            <li key={item}>{renderInline(item)}</li>
-          ))}
-        </ul>
-      );
-    case "ol":
-      return (
-        <ol className="list-decimal pl-6 space-y-2 text-lg text-foreground/85 leading-relaxed">
-          {block.items.map((item) => (
-            <li key={item}>{renderInline(item)}</li>
-          ))}
-        </ol>
-      );
-    case "table":
-      return (
-        <div className="overflow-x-auto">
-          <table className="w-full text-base border-collapse">
-            <caption className="text-left text-sm text-foreground/75 mb-2">{block.caption}</caption>
-            <thead>
-              <tr className="border-b border-gold/30">
-                {block.head.map((h) => (
-                  <th key={h} scope="col" className="text-left font-medium text-foreground py-2 pr-4">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row) => (
-                <tr key={row.join("|")} className="border-b border-gold/10 align-top">
-                  {row.map((cell, i) => (
-                    <td key={i} className={`py-2 pr-4 ${i === 0 ? "text-foreground" : "text-foreground/85"}`}>
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-  }
-}
 
 const dateFr = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

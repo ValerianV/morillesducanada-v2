@@ -56,6 +56,11 @@ const Footer = () => {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/journal" className="hover:text-primary transition-colors">
+                Journal de la morille
+              </Link>
+            </li>
           </ul>
         </nav>
         <p className="mt-8 text-center md:text-left text-sm text-foreground/70">
