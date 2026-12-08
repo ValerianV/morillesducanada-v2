@@ -4,6 +4,14 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 à une nouvelle entrée ; on ne réécrit pas l'historique. Aucune donnée confidentielle ici
 (coûts, plancher, fournisseurs) : elles vont dans `docs/interne/` (non versionné).
 
+## 2026-12-08 — Règle du bon commercial
+
+- Demande de Valérian après 0 réponse sur 15 emails distribués dans les Alpes : analyser la cause et en faire une règle.
+- Règle du bon commercial en six points (chaud avant froid, écrire à une personne, demander une réponse et pas un
+  achat, mardi–jeudi 9 h – 10 h 30, relancer par un autre canal, juger sur 20 envois) : `docs/commercial/strategie.md`,
+  avec l'analyse des causes. Elle remplace « appel seulement après une réponse ». Appliquée par `/prospect-b2b`.
+- En attente : pot de 30 g offert ou non aux tables étoilées ciblées.
+
 ## 2026-12-02 — Rangement des dossiers et index
 
 - Décision du fondateur : ranger le projet pour qu'une session ou un agent qui reprend comprenne vite.
