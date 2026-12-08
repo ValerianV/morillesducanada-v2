@@ -94,8 +94,10 @@ L'échantillon est petit : au taux de Provence, on attendait environ 1 réponse.
 d'après Resend (15 sur 16 « delivered », SPF, DKIM et DMARC en ordre), mais « delivered » ne prouve pas l'arrivée en
 boîte de réception.
 
-**Règle du bon commercial** (Valérian, 2026-12-08). Elle remplace « appel seulement après une réponse » et passe avant
-l'ordre des canaux ci-dessus. Chaque vague la vérifie, et le rapport de vague signale tout point non tenu, avec sa raison.
+**Règle du bon commercial** (Valérian, 2026-12-08). Elle passe avant l'ordre des canaux ci-dessus ; la règle
+« appel seulement après une réponse » reste en vigueur. Chaque vague la vérifie, et le rapport de vague signale tout point non tenu, avec sa raison.
+
+**Cibler d'abord les chefs-patrons indépendants ; les tables étoilées et les restaurants d'hôtel passent après (0 réponse sur 15 en Provence, 0 sur 16 dans les Alpes).**
 
 1. **Chaud avant froid** : chaque vague commence par des recommandations. À chaque client content, demander le nom
    d'un ou deux chefs qu'il connaît, et la permission de le citer.
@@ -106,8 +108,8 @@ l'ordre des canaux ci-dessus. Chaque vague la vérifie, et le rapport de vague s
    (« Je vous envoie la grille et le coût par couvert ? »). Un fait vérifié sur sa carte en ouverture.
 4. **Le moment** : du mardi au jeudi, de 9 h à 10 h 30. Jamais pendant une semaine de réouverture, ni entre Noël et
    le Nouvel An, ni le jour de fermeture du restaurant.
-5. **Relancer par un autre canal** : appel vers 15 h ou message Instagram (WhatsApp si un mobile est publié), jamais un
-   second email identique.
+5. **Relancer par un autre canal écrit** : WhatsApp en priorité (3 réponses sur 6 en 2 h en Provence), sinon Instagram.
+   Pas de deuxième mail identique. L'appel reste réservé aux contacts qui ont déjà répondu.
 6. **Juger sur 20 envois au moins** : une seule variable change d'une vague à l'autre ; noter pour chaque vague le
    canal, le nombre d'envois et les réponses. Avant une vague depuis une adresse ou un outil nouveau, un envoi test vers
    une boîte Gmail et une boîte Outlook vérifie l'arrivée en boîte principale.
