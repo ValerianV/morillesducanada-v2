@@ -90,6 +90,7 @@ envois de prospection et déploiements en production.
 | `/courrier-du-matin` | Quotidien : réponses, rebonds, leads du site → carnet à jour + brouillons |
 | `/relances-dues` | Quotidien : relances et suivis dus → messages prêts à valider |
 | `/sante-technique` | Hebdomadaire : site, Supabase, emails, Stripe, DMARC |
+| `/article-hebdo` | Hebdomadaire : article de fond sourcé pour le journal, présenté au fondateur avant publication |
 
 ## Mode de travail : skills + tâches planifiées
 
@@ -105,6 +106,7 @@ une tâche ponctuelle exécute l'envoi validé. Calendrier :
 | Lundi 8 h 30 | `/suivi-commercial` |
 | Mercredi 9 h | `/prospect-b2b` (zone du moment) |
 | Dimanche 18 h | `/sante-technique` |
+| Jeudi 6 h 38 (tâche cloud, reprend le fil du projet) | `/article-hebdo` |
 | Le 2 de chaque mois | `/revue-site` |
 | 1er du mois | skill global `facture` (livre des recettes, URSSAF) |
 | 1er février | `/nouvelle-saison` |

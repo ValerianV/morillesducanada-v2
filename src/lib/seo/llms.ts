@@ -21,6 +21,7 @@ import { PREORDER_2027, preorderPriceSummary } from "@/lib/preorder";
 import { POT_PRICE_CENTS, POT_SIZES_G } from "@/lib/potAllocation";
 import { tastingTourLines } from "@/lib/tasting";
 import { ARTICLES, CONTENT_LINK_LABELS, type ArticleBlock } from "@/lib/seo/articles";
+import { JOURNAL, journalPath } from "@/lib/seo/journal";
 import { fr } from "@/i18n/fr";
 import { absoluteUrl, CONTACT_EMAIL, FOUNDER_NAME, OFFER_LAST_REVIEWED, SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { PRO_SAMPLE_PRICE_CENTS, PRO_SAMPLE_SHIPPING_CENTS } from "@/lib/sample";
@@ -93,6 +94,10 @@ export function buildLlmsTxt(): string {
     ...guides,
     `- [${CONTENT_LINK_LABELS["/guide-morilles-de-feu"]}](${url("/guide-morilles-de-feu")}): origine, cueillette après incendie, préparation et conservation`,
     "",
+    "## Journal (histoire, cuisine et science de la morille, sources citées)",
+    "",
+    ...JOURNAL.map((a) => `- [${a.h1}](${url(journalPath(a.slug))}): ${a.metaDescription}`),
+    "",
     "## Qui et où",
     "",
     `- [${CONTENT_LINK_LABELS["/valerian-vilane"]}](${url("/valerian-vilane")}): qui est ${FOUNDER_NAME}, ses trois saisons de cueillette (2022 à 2024) en Colombie-Britannique et au Yukon, pourquoi il vend aux professionnels, comment le joindre`,
@@ -154,6 +159,8 @@ export function buildLlmsFullTxt(): string {
       "/professionnels",
       "/precommande-2027",
       ...ARTICLES.map((a) => a.path),
+      "/journal",
+      ...JOURNAL.map((a) => journalPath(a.slug)),
       "/guide-morilles-de-feu",
       "/valerian-vilane",
       "/zones-de-passage",

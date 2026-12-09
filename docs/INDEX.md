@@ -69,6 +69,7 @@ Règle : un script d'envoi vit dans `envois/` tant qu'il n'est pas parti. Après
 | Leçons techniques | `docs/tech/apprentissages.md` |
 | Santé hebdomadaire (site, Supabase, Resend, DMARC) | `docs/interne/sante/AAAA-MM-JJ.md`, `docs/interne/sante/dmarc.md` |
 | SEO et GEO | `docs/marketing/seo-geo.md` · code : `src/lib/seo/`, `scripts/indexnow.mjs` |
+| Journal (article hebdomadaire) | `docs/marketing/journal.md` · skill `/article-hebdo` · code : `src/lib/seo/journal/` |
 | Scripts du site (images, prérendu, IndexNow) | `scripts/` |
 
 ## Audits et études (historique)

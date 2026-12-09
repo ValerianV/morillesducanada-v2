@@ -13,11 +13,11 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/:path(admin|auth|reset-password|paiement-reussi|paiement-annule|precommande-confirmee|journal)",
+      "source": "/:path(admin|auth|reset-password|paiement-reussi|paiement-annule|precommande-confirmee)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ],
   "rewrites": [
-    { "source": "/:path(admin|auth|reset-password|paiement-reussi|paiement-annule|precommande-confirmee|journal)", "destination": "/spa.html" }
+    { "source": "/:path(admin|auth|reset-password|paiement-reussi|paiement-annule|precommande-confirmee)", "destination": "/spa.html" }
   ]
 }
