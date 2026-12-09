@@ -23,8 +23,8 @@ const article: JournalArticle = {
     alt: "Vallée de montagne au Canada, forêt brûlée aux troncs noirs, au soleil couchant",
     caption: "Un brûlis au Canada. Photo : Valérian Vilane.",
   },
-  datePublished: "2026-12-10",
-  dateModified: "2026-12-10",
+  datePublished: "2026-12-09",
+  dateModified: "2026-12-09",
   keywords: [
     "morille de feu",
     "pourquoi les morilles poussent après un incendie",

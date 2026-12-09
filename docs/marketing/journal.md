@@ -12,7 +12,7 @@ histoire → cuisine → science → histoire… Le prochain thème suit le dern
 
 | Date | Thème | Titre | Chemin | État |
 |---|---|---|---|---|
-| 2026-12-10 | science | Pourquoi les morilles poussent-elles après un incendie ? | `/journal/pourquoi-morilles-poussent-apres-incendie` | à valider |
+| 2026-12-09 | science | Pourquoi les morilles poussent-elles après un incendie ? | `/journal/pourquoi-morilles-poussent-apres-incendie` | publié (PR #15) |
 
 ## Réserve de sujets (à vérifier par la recherche, rien n'est acquis)
 

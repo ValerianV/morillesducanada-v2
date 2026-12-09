@@ -1,7 +1,7 @@
 // Liste des articles du journal, du plus récent au plus ancien.
 // Pour ajouter un article : créer `AAAA-MM-JJ-<slug>.ts` dans ce dossier et l'importer ici, en tête.
 import type { JournalArticle } from "./types";
-import pourquoiMorillesApresIncendie from "./2026-12-10-pourquoi-morilles-poussent-apres-incendie";
+import pourquoiMorillesApresIncendie from "./2026-12-09-pourquoi-morilles-poussent-apres-incendie";
 
 export * from "./types";
 
