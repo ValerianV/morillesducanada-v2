@@ -22,6 +22,9 @@ Exemples : `/prospect-b2b traiteurs 20 "fêtes de fin d'année"`, `/prospect-b2b
 
 ## Étapes
 
+Avant tout : pour la sélection et la rédaction, appliquer la « Règle du bon commercial » (`docs/commercial/strategie.md`,
+2026-12-08) et signaler dans le rapport de vague chaque contrôle non tenu, avec sa raison.
+
 1. **Sélection** : prospects du segment demandé, en priorité 1 d'abord, avec un email professionnel
    **public** vérifié sur leur propre site (jamais deviné). Exclure brasseries, bouchons, restauration à
    prix moyen, fromagers, épiceries, grossistes de volume et prospects hors de France.
