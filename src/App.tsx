@@ -9,6 +9,7 @@ import { I18nProvider } from "@/i18n/context";
 import { lazy, Suspense, useEffect, useState } from "react";
 import Index from "./pages/Index";
 import { ARTICLES } from "@/lib/seo/articles";
+import { JOURNAL, journalPath } from "@/lib/seo/journal";
 import NotFound from "./pages/NotFound";
 
 const Auth = lazy(() => import("./pages/Auth"));
@@ -30,6 +31,7 @@ const Journal = lazy(() => import("./pages/Journal"));
 const PlaquettePro = lazy(() => import("./pages/PlaquettePro"));
 const FicheTechnique = lazy(() => import("./pages/FicheTechnique"));
 const ContentArticle = lazy(() => import("./pages/ContentArticle"));
+const JournalArticle = lazy(() => import("./pages/JournalArticle"));
 const Fondateur = lazy(() => import("./pages/Fondateur"));
 const ZonesDePassage = lazy(() => import("./pages/ZonesDePassage"));
 
@@ -110,6 +112,9 @@ const App = ({ ssrPath, helmetContext }: AppProps = {}) => {
           <Route path="/fiche-technique" element={<FicheTechnique />} />
           <Route path="/valerian-vilane" element={<Fondateur />} />
           <Route path="/zones-de-passage" element={<ZonesDePassage />} />
+          {JOURNAL.map((article) => (
+            <Route key={article.slug} path={journalPath(article.slug)} element={<JournalArticle article={article} />} />
+          ))}
           {ARTICLES.map((article) => (
             <Route key={article.path} path={article.path} element={<ContentArticle article={article} />} />
           ))}

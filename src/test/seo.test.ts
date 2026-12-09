@@ -202,7 +202,7 @@ describe("routes du sitemap", () => {
   });
 
   it("marque les pages privées en noindex", () => {
-    ["/admin", "/auth", "/profil", "/paiement-reussi", "/paiement-annule", "/reset-password", "/journal"].forEach((p) =>
+    ["/admin", "/auth", "/profil", "/paiement-reussi", "/paiement-annule", "/reset-password"].forEach((p) =>
       expect(isNoindexPath(p)).toBe(true),
     );
     expect(isNoindexPath("/professionnels")).toBe(false);

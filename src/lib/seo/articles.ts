@@ -599,4 +599,5 @@ export const CONTENT_LINK_LABELS: Record<string, string> = {
   "/precommande-2027": "Précommande saison 2027",
   "/fiche-technique": "Fiche technique",
   "/plaquette-pro": "Plaquette professionnelle",
+  "/journal": "Journal de la morille",
 };

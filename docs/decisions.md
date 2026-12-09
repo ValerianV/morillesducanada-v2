@@ -4,6 +4,16 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 à une nouvelle entrée ; on ne réécrit pas l'historique. Aucune donnée confidentielle ici
 (coûts, plancher, fournisseurs) : elles vont dans `docs/interne/` (non versionné).
 
+## 2026-12-08 — Un article de fond par semaine dans le journal
+
+- Demande du fondateur : un article par semaine sur la morille (histoire, cuisine, science, en rotation) pour le
+  référencement ; utile, original, fondé sur une recherche réelle et des sources citées.
+- Validation : chaque article est présenté au fondateur avant publication ; il donne son avis, demande des
+  corrections, puis autorise la publication. Publier = fusionner la PR (Vercel met en ligne).
+- Mise en œuvre : skill `/article-hebdo`, agent `redacteur-journal` (sonnet) pour la recherche et le premier jet,
+  vérification des faits par la session principale ; tâche planifiée chaque jeudi matin. Suivi :
+  `docs/marketing/journal.md`. La page `/journal` (vide et en noindex) devient indexable.
+
 ## 2026-12-02 — Rangement des dossiers et index
 
 - Décision du fondateur : ranger le projet pour qu'une session ou un agent qui reprend comprenne vite.
