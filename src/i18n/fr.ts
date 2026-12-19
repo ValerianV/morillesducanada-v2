@@ -17,6 +17,7 @@ export const fr = {
     story: "La morille de feu",
     products: "L'offre",
     recipes: "Recettes",
+    journal: "Journal",
     professionals: "Tarifs et devis",
     contact: "Contact",
   },

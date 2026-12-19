@@ -17,6 +17,7 @@ export const en = {
     story: "Fire morels",
     products: "The offer",
     recipes: "Recipes",
+    journal: "Journal",
     professionals: "Prices & quotes",
     contact: "Contact",
   },

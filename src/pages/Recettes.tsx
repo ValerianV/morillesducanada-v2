@@ -6,6 +6,7 @@ import { absoluteUrl } from "@/lib/seo/site";
 import { getPrerenderData, RECIPES_KEY } from "@/lib/prerenderData";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JournalLatest from "@/components/JournalLatest";
 import ScrollReveal from "@/components/ScrollReveal";
 import { supabase } from "@/integrations/supabase/client";
 import { Clock, Users, ArrowRight, Leaf } from "lucide-react";
@@ -209,6 +210,8 @@ const Recettes = () => {
               ))}
             </div>
           )}
+
+          <JournalLatest id="journal" title="Dans le journal" className="mt-20 pt-10 border-t border-gold/15 max-w-3xl mx-auto" />
         </div>
       </main>
       <Footer />

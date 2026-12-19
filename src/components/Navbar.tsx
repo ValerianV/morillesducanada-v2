@@ -18,6 +18,7 @@ const Navbar = () => {
     { href: "#origine", label: t("nav.story") },
     { href: "#offre", label: t("nav.products") },
     { href: "/recettes", label: t("nav.recipes"), isRoute: true },
+    { href: "/journal", label: t("nav.journal"), isRoute: true },
     { href: "#contact", label: t("nav.contact") },
   ];
 
