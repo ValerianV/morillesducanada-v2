@@ -22,20 +22,20 @@ const Navbar = () => {
     { href: "#contact", label: t("nav.contact") },
   ];
 
-  const linkClass = "text-sm font-medium tracking-widest uppercase text-foreground/80 hover:text-primary transition-colors duration-300";
+  const linkClass = "whitespace-nowrap text-sm font-medium tracking-widest uppercase text-foreground/80 hover:text-primary transition-colors duration-300";
   const proLinkClass =
-    "text-sm font-medium tracking-widest uppercase text-primary border border-primary/60 rounded-sm px-3 py-1.5 hover:bg-primary/10 hover:border-primary transition-colors duration-300";
+    "whitespace-nowrap text-sm font-medium tracking-widest uppercase text-primary border border-primary/60 rounded-sm px-3 py-1.5 hover:bg-primary/10 hover:border-primary transition-colors duration-300";
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background border-b border-gold/20">
       <div className="container mx-auto px-5 sm:px-6 py-4 flex items-center justify-between">
         <a href="/" className="flex items-center gap-3">
           <img src={logo} alt="Morilles du Canada" className="w-10 h-10 rounded-full" width={40} height={40} />
-          <span className="font-serif text-lg sm:text-xl font-semibold text-gradient-gold tracking-wider">Morilles du Canada</span>
+          <span className="whitespace-nowrap font-serif text-lg sm:text-xl font-semibold text-gradient-gold tracking-wider">Morilles du Canada</span>
         </a>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-8">
           {links.map((link) =>
             link.isRoute ? (
               <Link key={link.href} to={link.href} className={linkClass}>{link.label}</Link>
@@ -55,7 +55,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex xl:hidden items-center gap-2">
           <button
             onClick={toggleLocale}
             className="text-foreground/80 hover:text-primary transition-colors p-2 text-sm tracking-wider"
@@ -70,7 +70,7 @@ const Navbar = () => {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-background border-b border-gold/20 animate-fade-in">
+        <div className="xl:hidden bg-background border-b border-gold/20 animate-fade-in">
           <div className="container mx-auto px-5 py-4 flex flex-col gap-4">
             <Link to="/professionnels" onClick={() => setIsOpen(false)} className={`${proLinkClass} self-start`}>{t("nav.professionals")}</Link>
             {links.map((link) =>
