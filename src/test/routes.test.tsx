@@ -233,7 +233,8 @@ describe("menu mobile", () => {
     const nav = document.querySelector("nav")!;
     const proLinks = [...nav.querySelectorAll("a")].filter((a) => a.textContent === "Tarifs et devis");
     expect(proLinks.length).toBe(2);
-    const mobileRecipes = [...nav.querySelectorAll("a")].find((a) => a.textContent === "Recettes" && a.closest(".md\\:hidden"))!;
+    const mobileRecipes = [...nav.querySelectorAll("a")].find((a) => a.textContent === "Recettes" && a.closest(".xl\\:hidden"))!;
+    expect([...nav.querySelectorAll("a")].some((a) => a.textContent === "Journal" && a.getAttribute("href") === "/journal")).toBe(true);
     expect([...nav.querySelectorAll("a")].some((a) => a.textContent === "L'offre" && a.getAttribute("href") === "/#offre")).toBe(true);
     fireEvent.click(mobileRecipes);
     await waitFor(() => expect(window.location.pathname).toBe("/recettes"));
