@@ -22,8 +22,8 @@ const article: JournalArticle = {
     alt: "Épilobes en fleurs roses au pied de troncs brûlés, au bord d'un lac, sous un ciel bleu",
     caption: "Un ancien brûlis qui repart. Photo : Valérian Vilane.",
   },
-  datePublished: "2026-12-17",
-  dateModified: "2026-12-17",
+  datePublished: "2026-12-19",
+  dateModified: "2026-12-19",
   keywords: [
     "histoire cueillette morilles",
     "morilles de feu Canada",

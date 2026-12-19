@@ -12,7 +12,7 @@ histoire → cuisine → science → histoire… Le prochain thème suit le dern
 
 | Date | Thème | Titre | Chemin | État |
 |---|---|---|---|---|
-| 2026-12-17 | histoire | Comment est née la cueillette commerciale des morilles de feu en Amérique du Nord ? | `/journal/histoire-cueillette-commerciale-morilles-de-feu` | à valider |
+| 2026-12-19 | histoire | Comment est née la cueillette commerciale des morilles de feu en Amérique du Nord ? | `/journal/histoire-cueillette-commerciale-morilles-de-feu` | publié (PR #17) |
 | 2026-12-09 | science | Pourquoi les morilles poussent-elles après un incendie ? | `/journal/pourquoi-morilles-poussent-apres-incendie` | publié (PR #15) |
 
 ## Réserve de sujets (à vérifier par la recherche, rien n'est acquis)
