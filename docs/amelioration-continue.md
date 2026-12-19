@@ -29,6 +29,9 @@
 - [ ] Option pots : stock définitif et décompte automatique (aujourd'hui `POT_STOCK` est une constante provisoire) ; relecture des CGV du 29 septembre 2026 par le fondateur.
 - [ ] `supabase/config.toml` : `create-preorder-checkout` absent (verify_jwt par défaut), à aligner sur `create-pro-checkout`.
 
+- [ ] Page prix au kilo (`/prix-morilles-sechees-kilo-professionnels`) : Search Console du 2026-12-19, 28 jours = 676 impressions, 0 clic, position 23,2 (13,4 le 21/11 malgré les nouveaux titres de la PR #2). Hypothèse à vérifier dans l'onglet Requêtes filtré par page : la section prix ajoutée au guide le même jour lui prend les requêtes « prix ». Si c'est le cas, décider quelle page porte l'intention prix et faire pointer l'autre vers elle.
+- [ ] `/recettes` « détectée, non indexée » (2026-12-19) alors qu'elle est dans le menu et prérendue avec la liste : demander l'indexation dans la Search Console après la mise en ligne du bloc journal, puis revérifier sous 3 semaines.
+
 ### P2
 - [x] Lien du hook d'authentification sans jeton de vérification (B8 de l'audit dev) : corrigé
       sur `feat/finitions` (`_shared/authEmails.ts`), à vérifier en production (inscription, mot de passe oublié).

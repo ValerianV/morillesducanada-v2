@@ -6,6 +6,7 @@ import TrustBandeau from "@/components/TrustBandeau";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import FurtherReading from "@/components/FurtherReading";
+import JournalLatest from "@/components/JournalLatest";
 import { useI18n } from "@/i18n/context";
 import { faqPageSchema, lowestProPricePerKg, organizationSchema, webPageSchema, websiteSchema } from "@/lib/seo/schema";
 import { OFFER_LAST_REVIEWED } from "@/lib/seo/site";
@@ -83,6 +84,7 @@ const Index = () => {
           <section className="py-16 md:py-20 border-t border-gold/10">
             <div className="container mx-auto px-6 max-w-6xl">
               <FurtherReading id="pour-aller-plus-loin" />
+              <JournalLatest id="derniers-articles" className="mt-14" />
             </div>
           </section>
           <ContactSection />

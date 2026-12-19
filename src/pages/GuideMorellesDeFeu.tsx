@@ -2,6 +2,7 @@ import Seo from "@/components/Seo";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JournalLatest from "@/components/JournalLatest";
 import ScrollReveal from "@/components/ScrollReveal";
 import WildVsCultivated from "@/components/WildVsCultivated";
 import { ARTICLES, CONTENT_LINK_LABELS } from "@/lib/seo/articles";
@@ -250,6 +251,10 @@ const GuideMorellesDeFeu = () => {
                 ))}
               </ul>
             </section>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <JournalLatest id="journal" title="Dans le journal" className="mb-16" />
           </ScrollReveal>
 
           {/* CTA */}

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JournalLatest from "@/components/JournalLatest";
 import { CONTENT_LINK_LABELS, type ArticleDef } from "@/lib/seo/articles";
 import { Block, renderInline } from "@/components/ArticleBlocks";
 import { articleSchema, breadcrumbSchema, faqPageSchema } from "@/lib/seo/schema";
@@ -98,6 +99,8 @@ const ContentArticle = ({ article }: { article: ArticleDef }) => (
             ))}
           </ul>
         </section>
+
+        <JournalLatest id="journal" title="Dans le journal" className="mt-16 pt-8 border-t border-gold/15" />
       </article>
     </main>
 

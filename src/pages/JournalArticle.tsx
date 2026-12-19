@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JournalLatest from "@/components/JournalLatest";
 import { Block, renderInline } from "@/components/ArticleBlocks";
 import { CONTENT_LINK_LABELS } from "@/lib/seo/articles";
 import { JOURNAL_THEME_LABELS, journalPath, type JournalArticle as JournalArticleDef, type JournalImage } from "@/lib/seo/journal";
@@ -135,6 +136,8 @@ const JournalArticle = ({ article }: { article: JournalArticleDef }) => {
               </ul>
             </section>
           )}
+
+          <JournalLatest id="autres-articles" title="Dans le journal" excludeSlug={article.slug} className="mt-16 pt-8 border-t border-gold/15" />
         </article>
       </main>
 
