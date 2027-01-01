@@ -4,6 +4,12 @@ Le plus récent en haut. Chaque entrée : date, décision, raison. Une décision
 à une nouvelle entrée ; on ne réécrit pas l'historique. Aucune donnée confidentielle ici
 (coûts, plancher, fournisseurs) : elles vont dans `docs/interne/` (non versionné).
 
+## 2026-12-10 — Valérian à Flaine tout l'hiver
+
+- Valérian passe l'hiver à Flaine à partir du 13/12 (il travaille à l'UCPA). Zone prioritaire de prospection :
+  Flaine et Arâches-la-Frasse (Les Carroz). La remise en main propre redevient possible dans cette zone
+  (pot de 30 g à 20 €, sans port).
+
 ## 2026-12-08 — Règle du bon commercial
 
 - Demande de Valérian après 0 réponse sur 15 emails distribués dans les Alpes : analyser la cause et en faire une règle.
