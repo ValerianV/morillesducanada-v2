@@ -24,8 +24,8 @@ const article: JournalArticle = {
     alt: "Trois morilles blondes aux alvéoles profondes, sur un tapis d'aiguilles rousses",
     caption: "Des morilles blondes dans les aiguilles. Photo : Valérian Vilane.",
   },
-  datePublished: "2026-12-24",
-  dateModified: "2026-12-24",
+  datePublished: "2027-01-01",
+  dateModified: "2027-01-01",
   keywords: [
     "morilles vin jaune",
     "poulet aux morilles et vin jaune",
