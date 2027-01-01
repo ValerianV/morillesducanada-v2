@@ -12,6 +12,7 @@ histoire → cuisine → science → histoire… Le prochain thème suit le dern
 
 | Date | Thème | Titre | Chemin | État |
 |---|---|---|---|---|
+| 2027-01-01 | cuisine | Morilles et vin jaune : d'où vient cet accord, et comment le réussir ? | `/journal/morilles-vin-jaune-histoire-accord` | publié (PR #19) |
 | 2026-12-19 | histoire | Comment est née la cueillette commerciale des morilles de feu en Amérique du Nord ? | `/journal/histoire-cueillette-commerciale-morilles-de-feu` | publié (PR #17) |
 | 2026-12-09 | science | Pourquoi les morilles poussent-elles après un incendie ? | `/journal/pourquoi-morilles-poussent-apres-incendie` | publié (PR #15) |
 
